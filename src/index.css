@@ -1,63 +1,119 @@
-/* Copyright (c) 2024-2026 anyone-Hub LLC. All rights reserved. */
+/* Copyright (c) 2024-2026 Anyone-Hub LLC. All rights reserved. */
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-  --color-obsidian: #08090B;
-  --color-gunmetal: #101217;
-  --color-chassis: #0D0F14;
-  --color-surface-elevated: #141720;
-  --color-steel-grid: #1F242D;
-  --color-telemetry-slate: #8A94A6;
+  --color-obsidian: #080A0F;
+  --color-slate-panel: #11151E;
+  --color-slate-elevated: #161C28;
+  --color-hairline: #1E2534;
+  --color-hairline-strong: #2C364A;
+  --color-telemetry: #8E9BB0;
   --color-alabaster: #F3F4F6;
-  --color-scope-cyan: #00E5FF;
-  --color-peak-amber: #FFB000;
-  --color-phase-ruby: #FF2A54;
-  --color-directlink-emerald: #10B981;
+  --color-signal-cyan: #06B6D4;
+  --color-signal-amber: #F59E0B;
 }
 
 :root {
   color-scheme: dark;
 }
 
+html {
+  scroll-behavior: smooth;
+  background-color: #080A0F;
+}
+
 body {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  background-color: #08090B;
+  font-family: var(--font-sans);
+  background-color: #080A0F;
   color: #F3F4F6;
 }
 
-/* Tabular numbers for all telemetry readouts */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Custom engineering hairline grid */
-.bg-grid-pattern {
-  background-size: 24px 24px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+/* Precision studio hairline chassis grid */
+.bg-studio-grid {
+  background-size: 28px 28px;
+  background-image:
+    linear-gradient(to right, rgba(142, 155, 176, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(142, 155, 176, 0.045) 1px, transparent 1px);
 }
 
-.bg-dot-pattern {
+.bg-studio-dots {
   background-size: 16px 16px;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 0);
+  background-image: radial-gradient(rgba(142, 155, 176, 0.1) 1px, transparent 0);
 }
 
-/* Custom subtle scrollbar */
+/* Native <dialog> modal scroll containment & backdrop styling */
+dialog.pf-lightbox {
+  padding: 0;
+  margin: auto;
+  border: none;
+  background: transparent;
+  max-width: min(96vw, 1440px);
+  max-height: 94dvh;
+  width: 100%;
+  color: #F3F4F6;
+  overflow: visible;
+}
+
+dialog.pf-lightbox:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.pf-lightbox::backdrop {
+  background-color: rgba(4, 6, 10, 0.88);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Accessible tablist selected underline (border-based for forced-colors support) */
+.pf-tab {
+  position: relative;
+}
+
+.pf-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 2px solid var(--tab-accent, #06B6D4);
+}
+
+/* Hide horizontal scrollbar on compact tab strips while preserving scrollability */
+.pf-tablist-scroll {
+  scrollbar-width: none;
+}
+
+.pf-tablist-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hardware hairline scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
+
 ::-webkit-scrollbar-track {
-  background: #08090B;
+  background: #080A0F;
 }
+
 ::-webkit-scrollbar-thumb {
-  background: #1F242D;
+  background: #1E2534;
   border-radius: 3px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: #374151;
+  background: #2C364A;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

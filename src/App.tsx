@@ -1,67 +1,65 @@
-// Copyright (c) 2024-2026 anyone-Hub LLC. All rights reserved.
-import React, { useState } from 'react';
+// Copyright (c) 2024-2026 Anyone-Hub LLC. All rights reserved.
+import React, { useState, useCallback } from 'react';
 import { StudioHeader } from './components/StudioHeader';
 import { HeroSection } from './components/HeroSection';
-import { WeekendProducerFastTrack } from './components/WeekendProducerFastTrack';
-import { InteractiveLiveConsole } from './components/InteractiveLiveConsole';
-import { TopologySelector } from './components/TopologySelector';
-import { DesktopDawDeepDive } from './components/DesktopDawDeepDive';
-import { DspRackInspector } from './components/DspRackInspector';
-import { HardwareSurfacesAndSampler } from './components/HardwareSurfacesAndSampler';
-import { DirectLinkProtocolSpec } from './components/DirectLinkProtocolSpec';
-import { BenchmarksAndDownloadMatrix } from './components/BenchmarksAndDownloadMatrix';
+import { CoreEngineArchitecture } from './components/CoreEngineArchitecture';
+import { HardwareCatalogSuite } from './components/HardwareCatalogSuite';
+import { WorkflowsAndInterchange } from './components/WorkflowsAndInterchange';
+import { ScreenshotGallery } from './components/ScreenshotGallery';
+import { MidiCompanionShowcase } from './components/MidiCompanionShowcase';
+import { EngineerContactSection } from './components/EngineerContactSection';
 import { StudioFooter } from './components/StudioFooter';
+import { ScreenshotLightbox } from './components/ScreenshotLightbox';
+import { CURATED_SCREENSHOTS } from './constants/screenshots';
 
 export default function App() {
   const [activeSection, setActiveSection] = useState('hero');
+  const [lightboxId, setLightboxId] = useState<string | null>(null);
 
-  const scrollToSection = (id: string) => {
+  const scrollToSection = useCallback((id: string) => {
     setActiveSection(id);
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
     }
-  };
+  }, []);
+
+  const handleOpenLightbox = useCallback((screenshotId: string) => {
+    setLightboxId(screenshotId);
+  }, []);
+
+  const handleCloseLightbox = useCallback(() => {
+    setLightboxId(null);
+  }, []);
 
   return (
-    <div className="min-h-screen bg-[#08090B] text-[#F3F4F6] flex flex-col font-sans selection:bg-[#00E5FF]/20 selection:text-[#00E5FF]">
-      {/* Top Bar adhering to Top Bar Contract */}
-      <StudioHeader 
-        onScrollToSection={scrollToSection} 
-        activeSection={activeSection} 
+    <div className="min-h-screen bg-[#080A0F] text-[#F3F4F6] flex flex-col font-sans selection:bg-[#06B6D4]/25 selection:text-[#06B6D4]">
+      <StudioHeader
+        activeSection={activeSection}
+        onScrollToSection={scrollToSection}
       />
 
       <main className="flex-1 w-full">
-        {/* Dual-Flagship Hero with Official Logos & Quick Download Cards */}
-        <HeroSection onScrollToSection={scrollToSection} />
-
-        {/* The Weekend Producer Fast-Track: Produce a Song in a Weekend Alone */}
-        <WeekendProducerFastTrack />
-
-        {/* Dual-Screen Live Telemetry & WebAudio Hardware/Software Visualizer */}
-        <InteractiveLiveConsole />
-
-        {/* Interactive 3-Pillar Ecosystem Topology Switcher */}
-        <TopologySelector />
-
-        {/* Desktop DAW Architecture Deep Dive */}
-        <DesktopDawDeepDive />
-
-        {/* 10-Stage C++23 DSP Core & Transfer Function Canvas Graph */}
-        <DspRackInspector />
-
-        {/* Hardware-Grade Touch Surfaces & Universal 160-Slot Sample Programmer */}
-        <HardwareSurfacesAndSampler />
-
-        {/* DirectLink Wire Protocol & Developer Spec */}
-        <DirectLinkProtocolSpec />
-
-        {/* Verified Engineering Benchmarks & Official Download Matrix */}
-        <BenchmarksAndDownloadMatrix />
+        <HeroSection
+          onScrollToSection={scrollToSection}
+          onOpenLightbox={handleOpenLightbox}
+        />
+        <CoreEngineArchitecture onOpenLightbox={handleOpenLightbox} />
+        <HardwareCatalogSuite onOpenLightbox={handleOpenLightbox} />
+        <WorkflowsAndInterchange onOpenLightbox={handleOpenLightbox} />
+        <ScreenshotGallery onOpenLightbox={handleOpenLightbox} />
+        <MidiCompanionShowcase onOpenLightbox={handleOpenLightbox} />
+        <EngineerContactSection />
       </main>
 
-      {/* Corporate anyone-Hub Network Footer */}
       <StudioFooter />
+
+      <ScreenshotLightbox
+        screenshots={CURATED_SCREENSHOTS}
+        activeId={lightboxId}
+        onSelect={handleOpenLightbox}
+        onClose={handleCloseLightbox}
+      />
     </div>
   );
 }

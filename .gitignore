@@ -6,3 +6,12 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Exclude raw uncurated source screenshots and temporary generated spec notes
+phaseform-website-screenshots-actual/
+*.md
+!README.md
+
+# Exclude local internal distribution URL manifests
+PHASEFORM_DISTRIBUTION_URLS.md
+PHASEFORM_DISTRIBUTION_URLS.txt

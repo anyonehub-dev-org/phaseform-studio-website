@@ -1,0 +1,17 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.anyonehub.phaseformstudio",
+      "sha256_cert_fingerprints": [
+        "5B:50:44:92:7C:F3:44:8B:02:EF:33:FC:16:FF:D2:09:25:87:F3:B0:0F:0F:BE:7C:F2:79:7A:F2:35:01:3A:13",
+        "EB:AE:65:69:F5:93:04:8A:F2:CC:9F:68:B5:53:B8:85:22:A3:CC:CF:F5:89:CA:BD:2A:08:38:AA:FF:57:14:14",
+        "61:CC:45:BA:1A:91:FA:1A:23:A0:27:A2:B6:ED:F6:CF:16:02:3E:80:7C:9A:85:65:95:24:8A:56:89:7F:D9:8B"
+      ]
+    }
+  }
+]

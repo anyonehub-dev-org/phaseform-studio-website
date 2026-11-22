@@ -1,6 +1,5 @@
 {
-  "name": "PhaseForm Studio & MIDI Deck // anyone-Hub LLC",
-  "description": "Flagship C++23 Desktop DAW Workstation and Standalone Android Synthesizer & 120Hz MPE Companion Controller, fused via zero-jitter 64-bit MIDI 2.0 UMP & DirectLink telemetry.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "name": "PhaseForm Studio & MIDI Deck // Anyone-Hub LLC",
+  "description": "Flagship C++26 Desktop DAW with CryEngine 5.7.1 DirectX 11 PBR rendering, lock-free headless JUCE 9.0.5 / AVX2 DSP spine, 32-unit hardware suite, and PhaseForm MIDI Deck Android companion.",
+  "requestFramePermissions": []
 }

@@ -1,95 +1,154 @@
-// Copyright (c) 2024-2026 anyone-Hub LLC. All rights reserved.
-import React from 'react';
-import { ASSET_PATHS } from '../constants/assets';
-import { Download, Cpu } from 'lucide-react';
+// Copyright (c) 2024-2026 Anyone-Hub LLC. All rights reserved.
+import React, { useState } from 'react';
+import { Mail, Menu, X, Cpu } from 'lucide-react';
+import { BRAND_ASSETS, CONTACT_INFO } from '../constants/assets';
 
 interface StudioHeaderProps {
-  onScrollToSection: (sectionId: string) => void;
   activeSection: string;
+  onScrollToSection: (sectionId: string) => void;
 }
 
-export const StudioHeader: React.FC<StudioHeaderProps> = ({ onScrollToSection, activeSection }) => {
-  return (
-    <header className="sticky top-0 z-50 w-full bg-[#08090B]/90 backdrop-blur-md border-b border-[#1F242D]">
-      <div className="max-w-[1440px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Single text element wordmark */}
-        <div className="flex items-center gap-3 shrink-0">
-          <img 
-            src={ASSET_PATHS.phaseformStudioLogo} 
-            alt="PhaseForm Logo" 
-            className="w-8 h-8 rounded border border-[#1F242D] object-cover"
-          />
-          <a 
-            href="#hero" 
-            onClick={(e) => { e.preventDefault(); onScrollToSection('hero'); }}
-            className="text-base font-semibold tracking-tight text-[#F3F4F6] hover:text-[#00E5FF] transition-colors whitespace-nowrap"
-          >
-            PHASEFORM <span className="text-[#8A94A6] font-normal text-xs ml-1 font-mono">STUDIO &amp; MIDI DECK</span>
-          </a>
-        </div>
+const NAV_ITEMS = [
+  { id: 'architecture', label: 'Architecture' },
+  { id: 'hardware-suite', label: '32-Unit Suite' },
+  { id: 'workflows', label: 'Workflows' },
+  { id: 'gallery', label: 'Captures' },
+  { id: 'midi-deck', label: 'MIDI Deck' },
+  { id: 'contact', label: 'Contact' },
+] as const;
 
-        {/* Zone 2: 4–5 clean single-line text navigation links */}
-        <nav className="hidden lg:flex items-center gap-6 text-xs uppercase tracking-wider font-medium text-[#8A94A6]">
-          <button 
-            onClick={() => onScrollToSection('weekend-fast-track')} 
-            className={`transition-colors whitespace-nowrap hover:text-[#00E5FF] font-semibold flex items-center gap-1.5 ${activeSection === 'weekend-fast-track' ? 'text-[#00E5FF]' : 'text-[#F3F4F6]'}`}
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#00E5FF]" />
-            <span>Weekend Fast-Track</span>
-          </button>
-          <button 
-            onClick={() => onScrollToSection('telemetry-console')} 
-            className={`transition-colors whitespace-nowrap hover:text-[#F3F4F6] ${activeSection === 'telemetry-console' ? 'text-[#00E5FF]' : ''}`}
-          >
-            Live Console
-          </button>
-          <button 
-            onClick={() => onScrollToSection('topologies')} 
-            className={`transition-colors whitespace-nowrap hover:text-[#F3F4F6] ${activeSection === 'topologies' ? 'text-[#00E5FF]' : ''}`}
-          >
-            Topologies
-          </button>
-          <button 
-            onClick={() => onScrollToSection('desktop-daw')} 
-            className={`transition-colors whitespace-nowrap hover:text-[#F3F4F6] ${activeSection === 'desktop-daw' ? 'text-[#00E5FF]' : ''}`}
-          >
-            Desktop DAW
-          </button>
-          <button 
-            onClick={() => onScrollToSection('dsp-rack')} 
-            className={`transition-colors whitespace-nowrap hover:text-[#F3F4F6] ${activeSection === 'dsp-rack' ? 'text-[#00E5FF]' : ''}`}
-          >
-            C++23 DSP Core
-          </button>
-          <button 
-            onClick={() => onScrollToSection('directlink-spec')} 
-            className={`transition-colors whitespace-nowrap hover:text-[#F3F4F6] ${activeSection === 'directlink-spec' ? 'text-[#00E5FF]' : ''}`}
-          >
-            DirectLink Wire
-          </button>
-          <button 
-            onClick={() => onScrollToSection('benchmarks-download')} 
-            className={`transition-colors whitespace-nowrap hover:text-[#F3F4F6] ${activeSection === 'benchmarks-download' ? 'text-[#00E5FF]' : ''}`}
-          >
-            Benchmarks
-          </button>
+export const StudioHeader: React.FC<StudioHeaderProps> = ({
+  activeSection,
+  onScrollToSection,
+}) => {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const handleNav = (id: string) => {
+    setMobileMenuOpen(false);
+    onScrollToSection(id);
+  };
+
+  return (
+    <header className="sticky top-0 z-40 w-full bg-[#080A0F]/92 backdrop-blur-md border-b border-[#1E2534]">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        {/* Brand Wordmark */}
+        <a
+          href="#hero"
+          onClick={(e) => {
+            e.preventDefault();
+            handleNav('hero');
+          }}
+          className="flex items-center gap-3 shrink-0 group"
+        >
+          <img
+            src={BRAND_ASSETS.phaseformStudioLogo}
+            alt="PhaseForm Studio emblem"
+            width={34}
+            height={34}
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded border border-[#1E2534] object-cover group-hover:border-[#06B6D4]/60 transition-colors"
+          />
+          <div className="flex flex-col leading-none">
+            <span className="text-sm sm:text-base font-bold tracking-tight text-[#F3F4F6] group-hover:text-[#06B6D4] transition-colors whitespace-nowrap">
+              PHASEFORM STUDIO
+            </span>
+            <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#8E9BB0] mt-0.5">
+              C++26 DAW · MIDI DECK
+            </span>
+          </div>
+        </a>
+
+        {/* Desktop Single-Row Navigation */}
+        <nav
+          aria-label="Primary sections"
+          className="hidden lg:flex items-center gap-6 text-[11px] font-mono uppercase tracking-wider text-[#8E9BB0]"
+        >
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNav(item.id);
+                }}
+                className={`py-1 transition-colors whitespace-nowrap border-b-2 ${
+                  isActive
+                    ? 'text-[#06B6D4] border-[#06B6D4] font-semibold'
+                    : 'border-transparent hover:text-[#F3F4F6]'
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
 
-        {/* Zone 3: 1 primary action */}
-        <div className="flex items-center gap-4 shrink-0">
-          <div className="hidden sm:flex items-center gap-2 text-[11px] font-mono text-[#8A94A6] border-r border-[#1F242D] pr-4">
-            <Cpu className="w-3.5 h-3.5 text-[#10B981]" />
-            <span className="tabular-nums">v2.4 DESKTOP · RC-4 ANDROID</span>
+        {/* Right Telemetry Badge + Direct Engineer Contact */}
+        <div className="flex items-center gap-3 shrink-0">
+          <div className="hidden xl:flex items-center gap-2 text-[11px] font-mono text-[#8E9BB0] border-r border-[#1E2534] pr-3.5">
+            <Cpu className="w-3.5 h-3.5 text-[#F59E0B]" aria-hidden="true" />
+            <span className="tabular-nums">WIN64 · DX11 PBR · ANDROID</span>
           </div>
-          <button 
-            onClick={() => onScrollToSection('benchmarks-download')}
-            className="flex items-center gap-2 px-4 py-2 bg-[#101217] hover:bg-[#1A1E26] text-[#F3F4F6] border border-[#1F242D] hover:border-[#00E5FF]/40 rounded text-xs font-medium tracking-wide transition-colors whitespace-nowrap shadow-sm cursor-pointer"
+
+          <a
+            href={`mailto:${CONTACT_INFO.engineerEmail}`}
+            className="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 bg-[#11151E] hover:bg-[#161C28] text-[#F3F4F6] border border-[#1E2534] hover:border-[#06B6D4]/60 rounded text-xs font-mono font-medium transition-colors whitespace-nowrap"
           >
-            <Download className="w-3.5 h-3.5 text-[#00E5FF]" />
-            <span>Download Suite</span>
+            <Mail className="w-3.5 h-3.5 text-[#06B6D4]" aria-hidden="true" />
+            <span>Contact Engineer</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-studio-nav"
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-[#1E2534] bg-[#11151E] text-[#F3F4F6] hover:border-[#06B6D4]/60 transition-colors cursor-pointer"
+          >
+            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
       </div>
+
+      {/* Responsive Mobile / Foldable Drawer */}
+      {mobileMenuOpen && (
+        <div
+          id="mobile-studio-nav"
+          className="lg:hidden border-t border-[#1E2534] bg-[#080A0F] px-4 py-4 space-y-2 font-mono"
+        >
+          <div className="grid grid-cols-2 gap-2">
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNav(item.id);
+                  }}
+                  className={`px-3 py-2.5 rounded border text-xs uppercase tracking-wider transition-colors ${
+                    isActive
+                      ? 'bg-[#11151E] border-[#06B6D4] text-[#06B6D4] font-semibold'
+                      : 'bg-[#11151E]/60 border-[#1E2534] text-[#8E9BB0] hover:text-[#F3F4F6]'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
+          </div>
+          <a
+            href={`mailto:${CONTACT_INFO.engineerEmail}`}
+            className="flex items-center justify-center gap-2 w-full px-3 py-2.5 rounded border border-[#06B6D4]/50 bg-[#11151E] text-xs text-[#06B6D4] font-semibold"
+          >
+            <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>{CONTACT_INFO.engineerEmail}</span>
+          </a>
+        </div>
+      )}
     </header>
   );
 };

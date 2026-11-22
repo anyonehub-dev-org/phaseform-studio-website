@@ -1,201 +1,367 @@
-// Copyright (c) 2024-2026 anyone-Hub LLC. All rights reserved.
-import React from 'react';
-import { ASSET_PATHS } from '../constants/assets';
-import { Monitor, Smartphone, ArrowRight, ShieldCheck, Activity, Zap, Radio } from 'lucide-react';
+// Copyright (c) 2024-2026 Anyone-Hub LLC. All rights reserved.
+import React, { useState, useRef } from 'react';
+import {
+  ArrowRight,
+  Cpu,
+  ExternalLink,
+  Layers,
+  Maximize2,
+  Monitor,
+  ShieldCheck,
+  Smartphone,
+  Sparkles,
+} from 'lucide-react';
+import { CURATED_SCREENSHOTS, SCREENSHOT_BY_ID } from '../constants/screenshots';
+import { CONTACT_INFO } from '../constants/assets';
+import type { ScreenshotItem } from '../types/phaseform';
 
 interface HeroSectionProps {
   onScrollToSection: (sectionId: string) => void;
+  onOpenLightbox: (screenshotId: string) => void;
 }
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ onScrollToSection }) => {
+const DAW_HERO_IDS = [
+  'daw-arranger-workspace',
+  'daw-32unit-catalog',
+  'daw-square4-and-wt3d',
+  'daw-shellforge-dr',
+] as const;
+
+const MIDI_HERO_IDS = [
+  'midi-landscape-mpc-pads',
+  'midi-landscape-wavetable-synth',
+  'midi-landscape-daw-controller',
+] as const;
+
+const TELEMETRY_READOUTS = [
+  {
+    label: 'DSP & UI ENGINE',
+    value: 'C++26 · CryEngine 5.7.1 DX11 PBR',
+    sub: '100% GPU-Offloaded UI (100+ FPS)',
+    accent: '#06B6D4',
+    icon: Cpu,
+  },
+  {
+    label: 'AUDIO SPINE',
+    value: '64-Track DAG · Headless JUCE 9.0.5',
+    sub: 'AVX2 SIMD · 65,536-Smp Auto-PDC',
+    accent: '#F59E0B',
+    icon: Layers,
+  },
+  {
+    label: 'PLUGIN ISOLATION',
+    value: 'Out-of-Process VST3 & CLAP 1.2',
+    sub: '~23 µs Shared-Mem IPC · 1-Click Respawn',
+    accent: '#06B6D4',
+    icon: ShieldCheck,
+  },
+  {
+    label: 'BUILT-IN HARDWARE',
+    value: '32 Units (4×8) + MIDI Deck :9088',
+    sub: 'Win 10/11 x64 + Android & Foldables',
+    accent: '#F59E0B',
+    icon: Sparkles,
+  },
+] as const;
+
+export const HeroSection: React.FC<HeroSectionProps> = ({
+  onScrollToSection,
+  onOpenLightbox,
+}) => {
+  const [surfaceTab, setSurfaceTab] = useState<'daw' | 'midi'>('daw');
+  const [dawSlideId, setDawSlideId] = useState<string>(DAW_HERO_IDS[0]);
+  const [midiSlideId, setMidiSlideId] = useState<string>(MIDI_HERO_IDS[0]);
+  const dawTabRef = useRef<HTMLButtonElement | null>(null);
+  const midiTabRef = useRef<HTMLButtonElement | null>(null);
+
+  const activeIds = surfaceTab === 'daw' ? DAW_HERO_IDS : MIDI_HERO_IDS;
+  const activeId = surfaceTab === 'daw' ? dawSlideId : midiSlideId;
+  const activeShot: ScreenshotItem =
+    SCREENSHOT_BY_ID[activeId] ?? CURATED_SCREENSHOTS[0];
+
+  const handleTabKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End') {
+      e.preventDefault();
+      const next = surfaceTab === 'daw' ? 'midi' : 'daw';
+      setSurfaceTab(next);
+      (next === 'daw' ? dawTabRef : midiTabRef).current?.focus();
+    }
+  };
+
   return (
-    <section id="hero" className="relative w-full pt-12 pb-16 border-b border-[#1F242D] overflow-hidden bg-grid-pattern">
-      {/* Engineering Corner Crosshair Guides */}
-      <div className="absolute top-4 left-6 text-[#1F242D] font-mono text-xs select-none pointer-events-none">
-        + [SYS-ARCH-2026] // ANYONE-HUB CORP +
-      </div>
-      <div className="absolute top-4 right-6 text-[#1F242D] font-mono text-xs select-none pointer-events-none">
-        + 48kHz / 64-BIT UMP LINK +
-      </div>
+    <section
+      id="hero"
+      className="relative w-full pt-10 pb-16 sm:pt-14 sm:pb-20 border-b border-[#1E2534] bg-[#080A0F] bg-studio-grid overflow-hidden"
+    >
+      {/* Subtle Studio Edge Accents */}
+      <div
+        className="pointer-events-none absolute -top-24 left-1/4 w-[32rem] h-[32rem] rounded-full bg-[#06B6D4]/8 blur-3xl"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute bottom-0 right-1/5 w-[28rem] h-[28rem] rounded-full bg-[#F59E0B]/7 blur-3xl"
+        aria-hidden="true"
+      />
 
-      <div className="max-w-[1440px] mx-auto px-6">
-        {/* Overline & Typography */}
-        <div className="max-w-4xl">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#00E5FF] mb-3">
-            <span>ANYONE-HUB LLC</span>
-            <span className="text-[#8A94A6]">/</span>
-            <span className="text-[#10B981] font-bold">PRODUCE A FULL SONG IN A WEEKEND ALONE</span>
-            <span className="text-[#8A94A6]">/</span>
-            <span>C++23 DETERMINISTIC CORE</span>
+      <div className="relative max-w-[1440px] mx-auto px-4 sm:px-6">
+        {/* Top Engineering Status Ribbon */}
+        <div className="flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono uppercase tracking-[0.14em] text-[#8E9BB0] mb-6">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#11151E] border border-[#1E2534] text-[#06B6D4]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#06B6D4]" aria-hidden="true" />
+              ANYONE-HUB LLC
+            </span>
+            <span className="text-[#2C364A]">/</span>
+            <span className="text-[#F59E0B] font-semibold">
+              C++26 · CRYENGINE 5.7.1 DX11 PBR · JUCE 9.0.5 AVX2
+            </span>
           </div>
+          <div className="tabular-nums text-[#8E9BB0]">
+            WINDOWS 10/11 x64 WORKSTATION + ANDROID COMPANION
+          </div>
+        </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#F3F4F6] text-wrap:balance leading-[1.08] mb-4">
-            PHASEFORM STUDIO &amp; MIDI DECK
+        {/* Hero Value Proposition */}
+        <div className="max-w-4xl mb-8">
+          <h1 className="text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-[#F3F4F6] leading-[1.06] mb-5 text-balance">
+            Discrete-GPU 3D Hardware DAW.{' '}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#06B6D4] via-[#E5EEF7] to-[#F59E0B]">
+              Zero-Compromise C++26 Audio Spine.
+            </span>
           </h1>
-
-          <p className="text-lg text-[#8A94A6] max-w-3xl leading-relaxed text-wrap:balance mb-6">
-            A full-featured C++23 Desktop DAW engineered from the ground up to be <span className="text-[#F3F4F6] font-semibold">user-friendly, intuitive, and easy to master in a single weekend</span>. Say goodbye to the steep 6-month learning curve of traditional software—compose with intelligent scale-locking, visual signal flow, and zero-jitter 64-bit MIDI 2.0 DirectLink telemetry.
+          <p className="text-base sm:text-lg text-[#8E9BB0] leading-relaxed max-w-3xl mb-7">
+            <strong className="text-[#F3F4F6] font-semibold">PhaseForm Studio</strong> offloads
+            100% of its 3D PBR hardware racks, multi-resolution PCM waveforms, and real-time
+            spectral metrology directly to your discrete GPU at 100+ FPS—leaving CPU cores strictly
+            dedicated to a lock-free 64-track AVX2 DSP engine, crash-isolated VST3/CLAP 1.2
+            sandboxing, 32 built-in hardware units, and the{' '}
+            <strong className="text-[#F3F4F6] font-semibold">PhaseForm MIDI Deck</strong> Android
+            &amp; foldable companion.
           </p>
 
-          <div className="flex flex-wrap items-center gap-4 mb-8">
+          {/* Showcase-Only Primary Actions */}
+          <div className="flex flex-wrap items-center gap-3">
             <button
-              onClick={() => onScrollToSection('weekend-fast-track')}
-              className="flex items-center gap-2 px-5 py-2.5 bg-[#00E5FF] hover:bg-[#00D0E8] text-black font-bold text-xs uppercase tracking-wider rounded transition-colors shadow-[0_0_15px_rgba(0,229,255,0.25)] cursor-pointer"
+              type="button"
+              onClick={() => onScrollToSection('hardware-suite')}
+              className="inline-flex items-center gap-2 px-5 py-3 rounded bg-[#06B6D4] hover:bg-[#08C7E8] text-[#080A0F] font-mono font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
             >
-              <span>The Weekend Producer Fast-Track</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>Explore 32-Unit Suite</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
-            <div className="text-xs font-mono text-[#8A94A6] flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#10B981]" />
-              <span>Zero Prior Music Theory Required · Scale-Lock Protected</span>
+
+            <button
+              type="button"
+              onClick={() => onScrollToSection('gallery')}
+              className="inline-flex items-center gap-2 px-5 py-3 rounded bg-[#11151E] hover:bg-[#161C28] text-[#F3F4F6] border border-[#1E2534] hover:border-[#F59E0B]/60 font-mono font-semibold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+            >
+              <span>Inspect Real Captures</span>
+              <span className="text-[#F59E0B] tabular-nums">({CURATED_SCREENSHOTS.length})</span>
+            </button>
+
+            <a
+              href={`mailto:${CONTACT_INFO.engineerEmail}`}
+              className="inline-flex items-center gap-2 px-4 py-3 rounded bg-transparent hover:bg-[#11151E] text-[#8E9BB0] hover:text-[#F3F4F6] border border-[#1E2534] font-mono text-xs transition-colors"
+            >
+              <span>Lead Engineer: {CONTACT_INFO.engineerEmail}</span>
+            </a>
+          </div>
+        </div>
+
+        {/* Interactive Hardware Showcase Viewport */}
+        <div className="rounded-xl border border-[#1E2534] bg-[#11151E] overflow-hidden shadow-2xl mb-8">
+          {/* Hardware Bezel Top Control Strip */}
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 px-4 py-3 bg-[#0C0F16] border-b border-[#1E2534]">
+            {/* Accessible Surface Toggle Tablist */}
+            <div
+              role="tablist"
+              aria-label="Select PhaseForm showcase surface"
+              {...({ focusgroup: 'tablist nomemory' } as Record<string, string>)}
+              onKeyDown={handleTabKeyDown}
+              className="flex items-center gap-1 overflow-x-auto pf-tablist-scroll"
+            >
+              <button
+                ref={dawTabRef}
+                id="hero-tab-daw"
+                type="button"
+                role="tab"
+                aria-selected={surfaceTab === 'daw'}
+                tabIndex={surfaceTab === 'daw' ? 0 : -1}
+                {...(surfaceTab === 'daw' ? { focusgroupstart: '' } : {})}
+                onClick={() => setSurfaceTab('daw')}
+                style={{ '--tab-accent': '#06B6D4' } as React.CSSProperties}
+                className={`pf-tab inline-flex items-center gap-2 px-3.5 py-2 text-xs font-mono uppercase tracking-wider whitespace-nowrap transition-colors cursor-pointer ${
+                  surfaceTab === 'daw'
+                    ? 'text-[#06B6D4] bg-[#11151E]'
+                    : 'text-[#8E9BB0] hover:text-[#F3F4F6]'
+                }`}
+              >
+                <Monitor className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>PhaseForm Studio DAW</span>
+              </button>
+
+              <button
+                ref={midiTabRef}
+                id="hero-tab-midi"
+                type="button"
+                role="tab"
+                aria-selected={surfaceTab === 'midi'}
+                tabIndex={surfaceTab === 'midi' ? 0 : -1}
+                {...(surfaceTab === 'midi' ? { focusgroupstart: '' } : {})}
+                onClick={() => setSurfaceTab('midi')}
+                style={{ '--tab-accent': '#F59E0B' } as React.CSSProperties}
+                className={`pf-tab inline-flex items-center gap-2 px-3.5 py-2 text-xs font-mono uppercase tracking-wider whitespace-nowrap transition-colors cursor-pointer ${
+                  surfaceTab === 'midi'
+                    ? 'text-[#F59E0B] bg-[#11151E]'
+                    : 'text-[#8E9BB0] hover:text-[#F3F4F6]'
+                }`}
+              >
+                <Smartphone className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>PhaseForm MIDI Deck (Android)</span>
+              </button>
+            </div>
+
+            {/* Scene Selector Pills + Fullscreen Inspect Button */}
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="flex items-center gap-1.5 overflow-x-auto pf-tablist-scroll">
+                {activeIds.map((id, idx) => {
+                  const shot = SCREENSHOT_BY_ID[id];
+                  if (!shot) return null;
+                  const isCurrent = id === activeShot.id;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() =>
+                        surfaceTab === 'daw' ? setDawSlideId(id) : setMidiSlideId(id)
+                      }
+                      className={`px-2.5 py-1 rounded text-[11px] font-mono border whitespace-nowrap transition-colors cursor-pointer ${
+                        isCurrent
+                          ? surfaceTab === 'daw'
+                            ? 'bg-[#06B6D4]/15 border-[#06B6D4] text-[#06B6D4]'
+                            : 'bg-[#F59E0B]/15 border-[#F59E0B] text-[#F59E0B]'
+                          : 'bg-[#11151E] border-[#1E2534] text-[#8E9BB0] hover:text-[#F3F4F6]'
+                      }`}
+                    >
+                      0{idx + 1} · {shot.badge}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => onOpenLightbox(activeShot.id)}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-[#1E2534] hover:border-[#06B6D4]/60 bg-[#11151E] text-[11px] font-mono text-[#F3F4F6] transition-colors cursor-pointer"
+              >
+                <Maximize2 className="w-3 h-3 text-[#06B6D4]" aria-hidden="true" />
+                <span>Inspect Full-Res</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Active Viewport Tabpanel */}
+          <div
+            role="tabpanel"
+            aria-labelledby={surfaceTab === 'daw' ? 'hero-tab-daw' : 'hero-tab-midi'}
+          >
+            <div className="relative bg-[#080A0F] group">
+              <button
+                type="button"
+                onClick={() => onOpenLightbox(activeShot.id)}
+                aria-label={`Open full-resolution lightbox for ${activeShot.title}`}
+                className="block w-full text-left cursor-zoom-in focus-visible:outline-2 focus-visible:outline-[#06B6D4]"
+              >
+                <img
+                  src={activeShot.src}
+                  alt={activeShot.title}
+                  width={activeShot.width}
+                  height={activeShot.height}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="w-full h-auto aspect-video object-contain bg-[#080A0F] block"
+                />
+              </button>
+
+              {/* Corner Telemetry Badge */}
+              <div className="pointer-events-none absolute top-3 left-3 hidden sm:flex items-center gap-2 px-3 py-1.5 rounded bg-[#080A0F]/88 backdrop-blur-md border border-[#1E2534] text-[11px] font-mono">
+                <span
+                  className="w-2 h-2 rounded-full"
+                  style={{
+                    backgroundColor: surfaceTab === 'daw' ? '#06B6D4' : '#F59E0B',
+                  }}
+                />
+                <span className="text-[#F3F4F6] font-semibold">{activeShot.badge}</span>
+                <span className="text-[#2C364A]">|</span>
+                <span className="text-[#8E9BB0] tabular-nums">
+                  {activeShot.width}×{activeShot.height} LIVE CAPTURE
+                </span>
+              </div>
+            </div>
+
+            {/* Viewport Caption Footer */}
+            <div className="px-4 sm:px-6 py-4 bg-[#11151E] border-t border-[#1E2534] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div>
+                <h2 className="text-sm sm:text-base font-bold text-[#F3F4F6]">
+                  {activeShot.title}
+                </h2>
+                <p className="text-xs sm:text-sm text-[#8E9BB0] mt-1 max-w-4xl leading-relaxed">
+                  {activeShot.caption}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                {surfaceTab === 'midi' && (
+                  <a
+                    href={CONTACT_INFO.googlePlayUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#F59E0B] hover:bg-[#FBBF24] text-[#080A0F] font-mono font-bold text-[11px] uppercase tracking-wider transition-colors whitespace-nowrap"
+                  >
+                    <Smartphone className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Get PhaseForm MIDI on Google Play</span>
+                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                  </a>
+                )}
+                {activeShot.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-2 py-0.5 rounded bg-[#080A0F] border border-[#1E2534] text-[10px] font-mono text-[#8E9BB0]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Dual Primary Download Matrix Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-          {/* Card 1: Desktop DAW */}
-          <div className="relative p-6 bg-[#0D0F14] border border-[#1F242D] rounded-lg group hover:border-[#00E5FF]/40 transition-colors">
-            <div className="flex items-start justify-between gap-4 mb-4">
-              <div className="flex items-center gap-3">
-                <img 
-                  src={ASSET_PATHS.phaseformStudioLogo} 
-                  alt="PhaseForm Studio Desktop Logo" 
-                  className="w-14 h-14 rounded border border-[#1F242D] object-cover bg-black"
-                />
-                <div>
-                  <div className="text-[11px] font-mono text-[#00E5FF] uppercase tracking-wider">[DAW-01] Desktop Workstation</div>
-                  <h3 className="text-xl font-bold text-[#F3F4F6]">PhaseForm Studio Desktop</h3>
-                  <div className="text-xs text-[#8A94A6]">Windows · macOS · Linux</div>
+        {/* 4-Column Verified Technical Telemetry Strip */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 font-mono">
+          {TELEMETRY_READOUTS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.label}
+                className="p-4 rounded-lg bg-[#11151E] border border-[#1E2534] flex items-start gap-3"
+              >
+                <div
+                  className="p-2 rounded bg-[#080A0F] border border-[#1E2534] shrink-0"
+                  style={{ color: item.accent }}
+                >
+                  <Icon className="w-4 h-4" aria-hidden="true" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-[10px] uppercase tracking-wider text-[#8E9BB0]">
+                    {item.label}
+                  </div>
+                  <div className="text-xs sm:text-[13px] font-semibold text-[#F3F4F6] mt-0.5 tabular-nums">
+                    {item.value}
+                  </div>
+                  <div className="text-[11px] text-[#8E9BB0] mt-0.5">{item.sub}</div>
                 </div>
               </div>
-              <span className="text-[11px] font-mono px-2 py-0.5 bg-[#141720] border border-[#1F242D] text-[#8A94A6] rounded">
-                v2.4 Production
-              </span>
-            </div>
-
-            <p className="text-xs text-[#8A94A6] leading-relaxed mb-5">
-              Native C++23 multi-track DAW with 64-bit internal summing, VST3/CLAP hosting, sample-accurate automation, and built-in DirectLink daemon (Port 9088 TCP).
-            </p>
-
-            <div className="flex flex-wrap items-center gap-2 pt-4 border-t border-[#1F242D]/80">
-              <button 
-                onClick={() => onScrollToSection('benchmarks-download')}
-                className="flex items-center gap-2 px-3.5 py-2 bg-[#141720] hover:bg-[#1F242D] text-xs font-medium text-[#F3F4F6] border border-[#1F242D] rounded transition-colors"
-              >
-                <Monitor className="w-3.5 h-3.5 text-[#00E5FF]" />
-                <span>Windows x64 (.exe / .msi)</span>
-              </button>
-              <button 
-                onClick={() => onScrollToSection('benchmarks-download')}
-                className="flex items-center gap-2 px-3.5 py-2 bg-[#141720] hover:bg-[#1F242D] text-xs font-medium text-[#F3F4F6] border border-[#1F242D] rounded transition-colors"
-              >
-                <span>macOS Universal (.dmg)</span>
-              </button>
-              <button 
-                onClick={() => onScrollToSection('benchmarks-download')}
-                className="flex items-center gap-2 px-3.5 py-2 bg-[#141720] hover:bg-[#1F242D] text-xs font-medium text-[#F3F4F6] border border-[#1F242D] rounded transition-colors"
-              >
-                <span>Linux (.AppImage)</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Card 2: Android MIDI Deck */}
-          <div className="relative p-6 bg-[#0D0F14] border border-[#1F242D] rounded-lg group hover:border-[#10B981]/40 transition-colors">
-            <div className="flex items-start justify-between gap-4 mb-4">
-              <div className="flex items-center gap-3">
-                <img 
-                  src={ASSET_PATHS.phaseformMidiLogo} 
-                  alt="PhaseForm MIDI Deck Android Logo" 
-                  className="w-14 h-14 rounded border border-[#1F242D] object-cover bg-black"
-                />
-                <div>
-                  <div className="text-[11px] font-mono text-[#10B981] uppercase tracking-wider">[MOBILE-02] Android Instrument &amp; Controller</div>
-                  <h3 className="text-xl font-bold text-[#F3F4F6]">PhaseForm MIDI Deck</h3>
-                  <div className="text-xs text-[#8A94A6]">Google Play · Standalone 64-bit APK</div>
-                </div>
-              </div>
-              <span className="text-[11px] font-mono px-2 py-0.5 bg-[#141720] border border-[#1F242D] text-[#10B981] rounded">
-                16KB Page-Aligned
-              </span>
-            </div>
-
-            <p className="text-xs text-[#8A94A6] leading-relaxed mb-5">
-              Dual-mode mobile instrument: Zero-latency Standalone AAudio Synthesizer &amp; 120Hz MPE Piano Ribbon / 25-Pad Controller with Local-Off battery bypass.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-2 pt-4 border-t border-[#1F242D]/80">
-              <button 
-                onClick={() => onScrollToSection('benchmarks-download')}
-                className="flex items-center gap-2 px-3.5 py-2 bg-[#141720] hover:bg-[#1F242D] text-xs font-medium text-[#F3F4F6] border border-[#1F242D] rounded transition-colors"
-              >
-                <Smartphone className="w-3.5 h-3.5 text-[#10B981]" />
-                <span>Google Play Store (AAB 34.6MB)</span>
-              </button>
-              <button 
-                onClick={() => onScrollToSection('benchmarks-download')}
-                className="flex items-center gap-2 px-3.5 py-2 bg-[#141720] hover:bg-[#1F242D] text-xs font-medium text-[#F3F4F6] border border-[#1F242D] rounded transition-colors"
-              >
-                <span>Standalone APK (94.5MB arm64)</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Live Ecosystem Telemetry Strip */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-4 bg-[#0D0F14] border border-[#1F242D] rounded-lg mb-8 font-mono text-xs">
-          <div className="flex items-center gap-3">
-            <Activity className="w-4 h-4 text-[#00E5FF] shrink-0" />
-            <div>
-              <div className="text-[#8A94A6] text-[10px] uppercase">Touch-to-Queue Latency</div>
-              <div className="text-[#F3F4F6] font-semibold tabular-nums">&lt; 0.45 ms (MpscRingBuffer)</div>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <Radio className="w-4 h-4 text-[#10B981] shrink-0" />
-            <div>
-              <div className="text-[#8A94A6] text-[10px] uppercase">DirectLink Telemetry</div>
-              <div className="text-[#F3F4F6] font-semibold tabular-nums">120 FPS Locked / 0xBB UMP</div>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <Zap className="w-4 h-4 text-[#FFB000] shrink-0" />
-            <div>
-              <div className="text-[#8A94A6] text-[10px] uppercase">DSP Block Time</div>
-              <div className="text-[#F3F4F6] font-semibold tabular-nums">&lt; 1.15 ms @ 192f / 48kHz</div>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <ShieldCheck className="w-4 h-4 text-[#FF2A54] shrink-0" />
-            <div>
-              <div className="text-[#8A94A6] text-[10px] uppercase">Local-Off Battery Drain</div>
-              <div className="text-[#F3F4F6] font-semibold tabular-nums">0.0% DSP (-90dBFS Bypass)</div>
-            </div>
-          </div>
-        </div>
-
-        {/* Cinematic Dual Ecosystem Hardware Showcase Photo */}
-        <div className="relative rounded-lg overflow-hidden border border-[#1F242D] bg-[#08090B]">
-          <img 
-            src={ASSET_PATHS.studioDawChassis} 
-            alt="PhaseForm Studio Desktop DAW and MIDI Deck Hardware Rig"
-            className="w-full h-auto max-h-[520px] object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#08090B] via-transparent to-transparent pointer-events-none" />
-
-          {/* Precision Engineering Overlays */}
-          <div className="absolute top-4 left-4 flex items-center gap-2 bg-[#08090B]/85 backdrop-blur-md px-3 py-1.5 border border-[#1F242D] rounded text-[11px] font-mono text-[#F3F4F6]">
-            <span className="w-2 h-2 rounded-full bg-[#10B981]" />
-            <span>DIRECTLINK PROTOCOL BUS ACTIVE (PORT 9088 TCP)</span>
-          </div>
-
-          <div className="absolute bottom-4 right-4 flex items-center gap-2 bg-[#08090B]/85 backdrop-blur-md px-3 py-1.5 border border-[#1F242D] rounded text-[11px] font-mono text-[#8A94A6]">
-            <span>TOTAL ECOSYSTEM REPOSITORY: 106/106 SUITE PASSING</span>
-          </div>
+            );
+          })}
         </div>
       </div>
     </section>
