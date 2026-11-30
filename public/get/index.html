@@ -5,8 +5,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#080A0F" />
-    <title>PhaseForm Studio — Direct Distribution | Anyone-Hub LLC</title>
+    <meta name="theme-color" content="#07090F" />
+    <title>Download PhaseForm Studio v2.4 for Windows | Anyone-Hub LLC</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -16,15 +16,15 @@
     <style>
       :root {
         color-scheme: dark;
-        --obsidian: #080A0F;
-        --panel: #11151E;
-        --panel-deep: #0C0F16;
-        --hairline: #1E2534;
-        --hairline-strong: #2C364A;
-        --text: #F3F4F6;
-        --muted: #8E9BB0;
-        --cyan: #06B6D4;
-        --amber: #F59E0B;
+        --obsidian: #07090F;
+        --titanium: #10141F;
+        --titanium-deep: #0B0E17;
+        --titanium-edge: #1E2638;
+        --titanium-strong: #2E3A54;
+        --text: #F1F5F9;
+        --muted: #94A3B8;
+        --sapphire: #38BDF8;
+        --violet: #A855F7;
         --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
         --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       }
@@ -45,11 +45,12 @@
 
       body {
         background-image:
-          radial-gradient(circle at 18% 0%, rgba(6, 182, 212, 0.09), transparent 44%),
-          radial-gradient(circle at 86% 12%, rgba(245, 158, 11, 0.08), transparent 42%),
-          linear-gradient(to right, rgba(142, 155, 176, 0.04) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(142, 155, 176, 0.04) 1px, transparent 1px);
-        background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+          radial-gradient(circle at 16% 0%, rgba(37, 99, 235, 0.14), transparent 44%),
+          radial-gradient(circle at 84% 12%, rgba(168, 85, 247, 0.11), transparent 42%),
+          radial-gradient(circle at 52% 95%, rgba(244, 63, 94, 0.08), transparent 45%),
+          linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+        background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px;
         display: flex;
         flex-direction: column;
       }
@@ -61,15 +62,14 @@
 
       .container {
         width: 100%;
-        max-width: 1080px;
+        max-width: 1060px;
         margin: 0 auto;
         padding: 0 20px;
       }
 
-      /* Top Studio Chassis Header */
       .topbar {
-        border-bottom: 1px solid var(--hairline);
-        background: rgba(8, 10, 15, 0.92);
+        border-bottom: 1px solid var(--titanium-edge);
+        background: rgba(7, 9, 15, 0.92);
         backdrop-filter: blur(10px);
         position: sticky;
         top: 0;
@@ -97,7 +97,7 @@
         width: 44px;
         height: 44px;
         border-radius: 8px;
-        border: 1px solid var(--hairline-strong);
+        border: 1px solid var(--titanium-strong);
         object-fit: cover;
         display: block;
         flex-shrink: 0;
@@ -105,7 +105,7 @@
 
       .brand-text h1 {
         margin: 0;
-        font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+        font-size: clamp(1.05rem, 2.2vw, 1.3rem);
         font-weight: 800;
         letter-spacing: -0.02em;
         line-height: 1.15;
@@ -114,10 +114,8 @@
 
       .brand-subtitle {
         margin: 4px 0 0;
-        font-family: var(--font-mono);
-        font-size: 11px;
+        font-size: 12px;
         color: var(--muted);
-        letter-spacing: 0.04em;
       }
 
       .status-pill {
@@ -126,13 +124,11 @@
         gap: 8px;
         padding: 6px 11px;
         border-radius: 6px;
-        border: 1px solid var(--hairline);
-        background: var(--panel);
+        border: 1px solid var(--titanium-edge);
+        background: var(--titanium);
         font-family: var(--font-mono);
         font-size: 11px;
-        color: var(--cyan);
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
+        color: var(--sapphire);
         white-space: nowrap;
       }
 
@@ -140,29 +136,29 @@
         width: 7px;
         height: 7px;
         border-radius: 999px;
-        background: var(--cyan);
-        box-shadow: 0 0 8px rgba(6, 182, 212, 0.75);
+        background: var(--sapphire);
+        box-shadow: 0 0 8px rgba(56, 189, 248, 0.75);
       }
 
-      /* Main Layout */
       main {
         flex: 1;
         display: flex;
         align-items: center;
-        padding: 40px 0 56px;
+        padding: 40px 0 52px;
       }
 
       .release-grid {
         display: grid;
-        grid-template-columns: 1.45fr 0.95fr;
+        grid-template-columns: 1.45fr 0.9fr;
         gap: 20px;
       }
 
       .panel {
-        background: var(--panel);
-        border: 1px solid var(--hairline);
+        background: var(--titanium);
+        border: 1px solid var(--titanium-edge);
         border-radius: 12px;
         overflow: hidden;
+        box-shadow: inset 0 1px 0 rgba(241, 245, 249, 0.04);
       }
 
       .panel-header {
@@ -171,21 +167,21 @@
         justify-content: space-between;
         gap: 12px;
         padding: 13px 20px;
-        background: var(--panel-deep);
-        border-bottom: 1px solid var(--hairline);
+        background: var(--titanium-deep);
+        border-bottom: 1px solid var(--titanium-edge);
         font-family: var(--font-mono);
         font-size: 11px;
-        letter-spacing: 0.1em;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
       }
 
-      .label-cyan {
-        color: var(--cyan);
+      .label-sapphire {
+        color: var(--sapphire);
         font-weight: 700;
       }
 
-      .label-amber {
-        color: var(--amber);
+      .label-violet {
+        color: var(--violet);
         font-weight: 700;
       }
 
@@ -193,45 +189,78 @@
         padding: 26px 24px;
       }
 
-      /* Primary Installer Panel */
-      .installer-title {
-        margin: 0 0 10px;
-        font-size: clamp(1.35rem, 2.8vw, 1.85rem);
-        font-weight: 800;
-        letter-spacing: -0.025em;
-        line-height: 1.15;
-      }
-
-      .installer-desc {
-        margin: 0 0 22px;
-        color: var(--muted);
-        font-size: 14px;
-        line-height: 1.65;
-      }
-
-      .spec-badges {
+      .version-row {
         display: flex;
         flex-wrap: wrap;
+        align-items: center;
         gap: 8px;
-        margin-bottom: 24px;
+        margin-bottom: 14px;
         font-family: var(--font-mono);
         font-size: 11px;
       }
 
-      .spec-badge {
-        padding: 5px 10px;
-        border-radius: 6px;
-        background: var(--obsidian);
-        border: 1px solid var(--hairline);
-        color: var(--muted);
+      .version-chip {
+        padding: 4px 10px;
+        border-radius: 5px;
+        font-weight: 700;
+        border: 1px solid rgba(56, 189, 248, 0.4);
+        background: rgba(37, 99, 235, 0.18);
+        color: var(--sapphire);
       }
 
-      .spec-badge strong {
-        color: var(--text);
+      .size-chip {
+        padding: 4px 10px;
+        border-radius: 5px;
         font-weight: 600;
+        border: 1px solid rgba(168, 85, 247, 0.35);
+        background: rgba(168, 85, 247, 0.14);
+        color: #D8B4FE;
       }
 
-      /* Prominent Hardware Primary Download CTA */
+      .installer-title {
+        margin: 0 0 10px;
+        font-size: clamp(1.35rem, 2.7vw, 1.85rem);
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 1.18;
+      }
+
+      .installer-desc {
+        margin: 0 0 20px;
+        color: var(--muted);
+        font-size: 14.5px;
+        line-height: 1.65;
+      }
+
+      .perk-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 24px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        font-size: 13px;
+        color: var(--text);
+      }
+
+      .perk-list li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 11px;
+        border-radius: 7px;
+        background: var(--obsidian);
+        border: 1px solid var(--titanium-edge);
+      }
+
+      .perk-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: var(--sapphire);
+        flex-shrink: 0;
+      }
+
       .primary-dl-btn {
         display: flex;
         align-items: center;
@@ -240,21 +269,21 @@
         width: 100%;
         padding: 16px 20px;
         border-radius: 10px;
-        border: 1px solid rgba(6, 182, 212, 0.85);
-        background: linear-gradient(135deg, #06B6D4 0%, #0EA5C6 58%, #0284C7 100%);
-        color: #05080D;
+        border: 1px solid rgba(56, 189, 248, 0.7);
+        background: linear-gradient(135deg, #2563EB 0%, #3B82F6 48%, #7C3AED 100%);
+        color: #FFFFFF;
         transition: transform 140ms ease, box-shadow 160ms ease, filter 160ms ease;
-        box-shadow: 0 0 28px rgba(6, 182, 212, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+        box-shadow: 0 0 30px rgba(37, 99, 235, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.25);
       }
 
       .primary-dl-btn:hover {
         transform: translateY(-1px);
-        filter: brightness(1.06);
-        box-shadow: 0 6px 34px rgba(6, 182, 212, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+        filter: brightness(1.07);
+        box-shadow: 0 6px 36px rgba(124, 58, 237, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.32);
       }
 
       .primary-dl-btn:focus-visible {
-        outline: 2px solid var(--amber);
+        outline: 2px solid var(--sapphire);
         outline-offset: 3px;
       }
 
@@ -269,7 +298,7 @@
         width: 44px;
         height: 44px;
         border-radius: 8px;
-        border: 1px solid rgba(8, 10, 15, 0.35);
+        border: 1px solid rgba(255, 255, 255, 0.28);
         object-fit: cover;
         flex-shrink: 0;
         display: block;
@@ -283,19 +312,19 @@
 
       .primary-dl-overline {
         font-family: var(--font-mono);
-        font-size: 10px;
+        font-size: 10.5px;
         font-weight: 700;
-        letter-spacing: 0.12em;
+        letter-spacing: 0.1em;
         text-transform: uppercase;
-        color: rgba(5, 8, 13, 0.78);
+        color: rgba(241, 245, 249, 0.88);
       }
 
       .primary-dl-label {
         font-family: var(--font-mono);
-        font-size: clamp(0.88rem, 1.8vw, 1.02rem);
+        font-size: clamp(0.9rem, 1.8vw, 1.04rem);
         font-weight: 800;
         letter-spacing: -0.01em;
-        color: #05080D;
+        color: #FFFFFF;
         word-break: break-word;
       }
 
@@ -304,45 +333,48 @@
         width: 36px;
         height: 36px;
         border-radius: 8px;
-        background: rgba(5, 8, 13, 0.14);
+        background: rgba(7, 9, 15, 0.24);
         display: inline-flex;
         align-items: center;
         justify-content: center;
       }
 
-      .installer-meta {
-        margin-top: 20px;
-        padding-top: 16px;
-        border-top: 1px solid var(--hairline);
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-        font-family: var(--font-mono);
-        font-size: 11px;
-      }
-
-      .meta-box {
-        padding: 10px 12px;
-        border-radius: 7px;
-        background: var(--obsidian);
-        border: 1px solid var(--hairline);
-      }
-
-      .meta-key {
+      .help-row {
+        margin-top: 16px;
+        font-size: 12.5px;
         color: var(--muted);
-        font-size: 10px;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        margin-bottom: 3px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
       }
 
-      .meta-val {
-        color: var(--text);
+      .help-row a {
+        color: var(--sapphire);
         font-weight: 600;
-        word-break: break-word;
       }
 
-      /* QR Code Card */
+      .help-row a:hover {
+        text-decoration: underline;
+      }
+
+      .checksum-note {
+        margin-top: 18px;
+        padding-top: 14px;
+        border-top: 1px solid var(--titanium-edge);
+        font-family: var(--font-mono);
+        font-size: 10px;
+        line-height: 1.55;
+        color: #64748B;
+        word-break: break-all;
+      }
+
+      .checksum-note code {
+        color: #94A3B8;
+        user-select: all;
+      }
+
       .qr-body {
         padding: 24px 22px;
         display: flex;
@@ -359,7 +391,7 @@
         border-radius: 12px;
         border: 1px solid rgba(255, 255, 255, 0.85);
         box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-        max-width: 248px;
+        max-width: 244px;
         width: 100%;
         margin-bottom: 16px;
       }
@@ -373,23 +405,21 @@
 
       .qr-caption {
         margin: 0 0 8px;
-        font-size: 13px;
+        font-size: 13.5px;
         font-weight: 600;
         color: var(--text);
         line-height: 1.45;
-        max-width: 280px;
+        max-width: 270px;
       }
 
       .qr-subcaption {
         margin: 0;
-        font-family: var(--font-mono);
-        font-size: 11px;
+        font-size: 12px;
         color: var(--muted);
       }
 
-      /* Footer */
       footer {
-        border-top: 1px solid var(--hairline);
+        border-top: 1px solid var(--titanium-edge);
         background: var(--obsidian);
         padding: 22px 0 28px;
         font-family: var(--font-mono);
@@ -413,7 +443,7 @@
       }
 
       .footer-links a:hover {
-        color: var(--cyan);
+        color: var(--sapphire);
         text-decoration: underline;
       }
 
@@ -423,8 +453,8 @@
         }
       }
 
-      @media (max-width: 640px) {
-        .installer-meta {
+      @media (max-width: 600px) {
+        .perk-list {
           grid-template-columns: 1fr;
         }
       }
@@ -442,13 +472,13 @@
             class="brand-mark"
           />
           <div class="brand-text">
-            <h1>PhaseForm Studio &mdash; Direct Distribution</h1>
+            <h1>PhaseForm Studio v2.4 &mdash; Direct Download</h1>
             <p class="brand-subtitle">
-              Native C++26 Desktop DAW &middot; Windows x64 Direct Installer
+              All-in-One Windows Music Production Studio &middot; Zero Subscriptions
             </p>
           </div>
         </div>
-        <div class="status-pill" aria-label="Direct private release channel">
+        <div class="status-pill" aria-label="Direct release link">
           <span class="status-dot" aria-hidden="true"></span>
           <span>dl.phaseform-studio.xyz</span>
         </div>
@@ -457,30 +487,37 @@
 
     <main>
       <div class="container">
-        <section class="release-grid" aria-label="Primary Windows installer and QR transfer">
-          <!-- Primary Fallback Installer Card -->
+        <section class="release-grid" aria-label="Windows installer download and mobile QR handoff">
+          <!-- Primary Installer Card -->
           <div class="panel">
             <div class="panel-header">
-              <span class="label-cyan">[01 // PRIMARY DESKTOP INSTALLER]</span>
-              <span style="color: var(--muted);">WINDOWS 10 / 11 x64</span>
+              <span class="label-sapphire">WINDOWS INSTALLER</span>
+              <span style="color: var(--muted);">WINDOWS 10 / 11 (64-BIT)</span>
             </div>
             <div class="panel-body">
-              <h2 class="installer-title">PhaseForm Studio Desktop Workstation</h2>
-              <p class="installer-desc">
-                Standalone Windows 64-bit installer for PhaseForm Studio featuring discrete-GPU
-                CryEngine 5.7.1 DirectX 11 PBR rendering, the lock-free headless JUCE 9.0.5 / AVX2
-                DSP spine, all 32 built-in 3D hardware units, and out-of-process VST3 &amp; CLAP 1.2
-                sandboxing.
-              </p>
-
-              <div class="spec-badges">
-                <span class="spec-badge"><strong>Engine:</strong> C++26 + AVX2</span>
-                <span class="spec-badge"><strong>Renderer:</strong> CryEngine 5.7.1 DX11</span>
-                <span class="spec-badge"><strong>Drivers:</strong> ASIO &middot; WASAPI Exclusive</span>
+              <div class="version-row">
+                <span class="version-chip">v2.4 Ready</span>
+                <span class="size-chip">3.54 GB All-in-One Setup</span>
               </div>
 
+              <h2 class="installer-title">
+                PhaseForm Studio v2.4 for Windows &mdash; Complete All-in-One Installer (3.54 GB)
+              </h2>
+              <p class="installer-desc">
+                One clean setup file installs the entire studio: all 32 built-in synths, drums,
+                turntables, and mixing racks, 860+ studio-ready sounds, 5-stem vocal &amp; crowd
+                splitting, and instant access to 21 free in-app expansion &amp; sample packs.
+              </p>
+
+              <ul class="perk-list">
+                <li><span class="perk-dot" aria-hidden="true"></span>32 Built-In Synths, Drums &amp; FX</li>
+                <li><span class="perk-dot" aria-hidden="true"></span>860+ Sounds + 21 Free Cloud Packs</li>
+                <li><span class="perk-dot" aria-hidden="true"></span>Crash-Proof VST3 &amp; CLAP Hosting</li>
+                <li><span class="perk-dot" aria-hidden="true"></span>Zero Subscriptions or Lock-In</li>
+              </ul>
+
               <a
-                href="https://dl.phaseform-studio.xyz/phaseform/PhaseFormStudio_Setup.exe"
+                href="https://drive.usercontent.google.com/download?id=1upm8hyRSLrC3y8dPs0NhhffuGhZ2tfcX&export=download&confirm=t"
                 class="primary-dl-btn"
               >
                 <span class="primary-dl-left">
@@ -492,7 +529,7 @@
                     class="primary-dl-emblem"
                   />
                   <span class="primary-dl-copy">
-                    <span class="primary-dl-overline">Windows x64 Direct Installer</span>
+                    <span class="primary-dl-overline">Windows 10 / 11 &middot; 3.54 GB Direct Download</span>
                     <span class="primary-dl-label">Download PhaseFormStudio_Setup.exe</span>
                   </span>
                 </span>
@@ -505,19 +542,14 @@
                 </span>
               </a>
 
-              <div class="installer-meta">
-                <div class="meta-box">
-                  <div class="meta-key">Installer Binary</div>
-                  <div class="meta-val">PhaseFormStudio_Setup.exe</div>
-                </div>
-                <div class="meta-box">
-                  <div class="meta-key">Direct Support</div>
-                  <div class="meta-val">
-                    <a href="mailto:tomslinkard@anyonehub.tech" style="color: var(--cyan);">
-                      tomslinkard@anyonehub.tech
-                    </a>
-                  </div>
-                </div>
+              <div class="help-row">
+                <span>Need help getting set up?</span>
+                <a href="mailto:tomslinkard@anyonehub.tech">Email Tom directly &rarr;</a>
+              </div>
+
+              <div class="checksum-note">
+                Optional file verification (SHA-256):
+                <code>80279cfa604fc7c99428799aaeea1b23b342fe7cd1403ab514a9a7486fb45c7d</code>
               </div>
             </div>
           </div>
@@ -525,14 +557,14 @@
           <!-- QR Code Card -->
           <div class="panel">
             <div class="panel-header">
-              <span class="label-amber">[02 // MOBILE QR HANDOFF]</span>
-              <span style="color: var(--muted);">DIRECT LINK</span>
+              <span class="label-violet">MOBILE QR HANDOFF</span>
+              <span style="color: var(--muted);">OPEN OR SHARE</span>
             </div>
             <div class="qr-body">
               <div class="qr-frame">
                 <img
                   src="/dl-assets/phaseform-qr.png"
-                  alt="PhaseForm Studio direct distribution QR code"
+                  alt="PhaseForm Studio direct download QR code"
                   width="1000"
                   height="1116"
                   fetchpriority="high"
@@ -540,10 +572,10 @@
                 />
               </div>
               <p class="qr-caption">
-                Scan with mobile camera to open or share this direct release link
+                Scan with your phone camera to save or share this direct download page
               </p>
               <p class="qr-subcaption">
-                Desktop users: use the primary installer button beside this card.
+                On Windows right now? Click the big download button to start immediately.
               </p>
             </div>
           </div>

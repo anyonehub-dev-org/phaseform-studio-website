@@ -12,40 +12,44 @@ interface HardwareCatalogSuiteProps {
 type TierFilter = 'all' | HardwareSuiteTier;
 
 const TIER_TABS: { id: TierFilter; label: string; count: number; accent: string }[] = [
-  { id: 'all', label: 'All 32 Units', count: 32, accent: '#06B6D4' },
-  { id: 'sound-design', label: 'Flagship Sound-Design (8)', count: 8, accent: '#F59E0B' },
-  { id: 'mixing-mastering', label: 'Mixing, Spectral & Master (18)', count: 18, accent: '#06B6D4' },
-  { id: 'performance-hosting', label: 'Sequencers, Hosting & Live (6)', count: 6, accent: '#F59E0B' },
+  { id: 'all', label: 'All 32 Units', count: 32, accent: '#38BDF8' },
+  { id: 'sound-design', label: 'Synths & Drums (8)', count: 8, accent: '#F43F5E' },
+  { id: 'mixing-mastering', label: 'Mixing, Stems & Master (18)', count: 18, accent: '#38BDF8' },
+  { id: 'performance-hosting', label: 'Keys, Pads & Decks (6)', count: 6, accent: '#A855F7' },
 ];
 
 const SPOTLIGHT_CARDS = [
   {
-    unitLabel: 'UNITS #01 & #02',
-    title: 'PhaseForge WT-3D & Square4 Reactor',
+    unitLabel: 'PF-49 · WORKSTATION KEYBED',
+    accent: '#38BDF8',
+    title: 'PF-49 Keyboard & One-Window Studio',
     description:
-      'Dual isometric 3D wavetable synthesis with ZDF morphing filters paired with the forged-obsidian Molten Plasma Core bass reactor and 1-Click Multi-Stem Drag-to-Timeline.',
-    screenshotId: 'daw-square4-and-wt3d',
+      '49 light-guide keys, 12 backlit drum pads, hands-on faders, and an XY morph pad docked right beneath your arrangement.',
+    screenshotId: 'desktop-hero-arranger-pf49',
   },
   {
-    unitLabel: 'UNIT #30 · SHELLFORGE-DR',
-    title: '4-Lane Genre Drum & Flow Workstation',
+    unitLabel: 'PF-909 · CLASSIC DRUM MACHINE',
+    accent: '#F43F5E',
+    title: 'PF-909 16-Step Drum Programming',
     description:
-      'Kick, Snares & Claps, Percs & FX, and Cymbals & Rides engineered for Tearout, Riddim, UKG, Neuro, Hybrid Trap, and Melodic Dubstep with genuine PCM scopes & 1-Click 4-Stem Drag.',
-    screenshotId: 'daw-shellforge-dr',
+      'Punch in iconic UK Dubstep, House, and Drum & Bass beats on glowing 16-step chase keys with 11 crisp drum voices.',
+    screenshotId: 'desktop-pf909-rhythm',
   },
   {
-    unitLabel: 'UNIT #31 · ORDNANCE-X1',
-    title: '4-Layer Ballistic Tearout Bass Generator',
+    unitLabel: 'FORMANTGROWL 2D · TALKING BASS',
+    accent: '#A855F7',
+    title: 'FormantGrowl 2D Bass & Vocal Growl Rack',
     description:
-      'Crimson-anodized Noise, Transient, Mid, and Sub layers with Flow mutation, <110 Hz phase-locked chest sub anchor, OTT / Clipper / Comb Post-FX deck, and 2-octave 3D keybed.',
-    screenshotId: 'daw-ordnance-x1',
+      'Sweep the center Growl/Morph fader across talking vowel peaks with a live spectral curve and tight club-ready sub bass.',
+    screenshotId: 'desktop-formant-growl-2d',
   },
   {
-    unitLabel: 'UNIT #32 · CHROMAFORGE-32',
-    title: 'Color-Bass Spectral Pitch-Mapper',
+    unitLabel: 'PEARL DD-1200 · VINYL SCRATCHING',
+    accent: '#38BDF8',
+    title: 'Pearl DD-1200 Dual 3D DJ Turntables',
     description:
-      'CNC-milled carbon-violet 2048-point PFFFT phase-vocoder featuring a sunken -9 mm 12-semitone Pitch-Prism waterfall, live MIDI chord input, Purify extraction, and Delta Listen.',
-    screenshotId: 'daw-chromaforge-32',
+      'Drop loops or full tracks onto dual direct-drive 3D vinyl platters, scratch live, and cut across the built-in battle crossfader.',
+    screenshotId: 'desktop-pearl-dd1200',
   },
 ] as const;
 
@@ -75,7 +79,8 @@ export const HardwareCatalogSuite: React.FC<HardwareCatalogSuiteProps> = ({
     if (idx < 0) return;
     let nextIdx = idx;
     if (e.key === 'ArrowRight') nextIdx = (idx + 1) % TIER_TABS.length;
-    else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + TIER_TABS.length) % TIER_TABS.length;
+    else if (e.key === 'ArrowLeft')
+      nextIdx = (idx - 1 + TIER_TABS.length) % TIER_TABS.length;
     else if (e.key === 'Home') nextIdx = 0;
     else if (e.key === 'End') nextIdx = TIER_TABS.length - 1;
     else return;
@@ -87,36 +92,41 @@ export const HardwareCatalogSuite: React.FC<HardwareCatalogSuiteProps> = ({
   return (
     <section
       id="hardware-suite"
-      className="w-full py-16 sm:py-20 bg-[#080A0F] border-b border-[#1E2534]"
+      className="w-full py-16 sm:py-20 bg-[#07090F] border-b border-[#1E2638]"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6">
         {/* Section Heading */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="max-w-3xl">
-            <div className="text-xs font-mono uppercase tracking-[0.16em] text-[#F59E0B] mb-2">
-              [02 // COMPLETE 32-UNIT (4×8) 3D HARDWARE CATALOG]
+            <div className="text-xs font-mono uppercase tracking-[0.16em] text-[#A855F7] mb-2">
+              32 BUILT-IN INSTRUMENTS, MIXERS &amp; FX
             </div>
-            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#F3F4F6] mb-3">
-              32 Built-In 3D Hardware Instruments, Spectral FX &amp; Mastering Racks
+            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#F1F5F9] mb-3">
+              Heavyweight Synths, Classic 909 Drums, Dual Decks &amp; Pro Mixing
             </h2>
-            <p className="text-sm sm:text-base text-[#8E9BB0] leading-relaxed">
-              Every instrument, bus compressor, spectral pitch-mapper, and performance deck is
-              natively compiled in C++26 and lit in real-time DirectX 11 PBR—with zero third-party
-              plugins required to produce, mix, and master club-ready releases.
+            <p className="text-sm sm:text-base text-[#94A3B8] leading-relaxed">
+              Everything you need to write, sound-design, mix, and master club-ready tracks is
+              built straight in — including <strong className="text-[#F1F5F9]">Square4</strong>,{' '}
+              <strong className="text-[#F1F5F9]">FormantGrowl 2D</strong>,{' '}
+              <strong className="text-[#F1F5F9]">PhaseForge</strong>,{' '}
+              <strong className="text-[#F1F5F9]">PF-909</strong>,{' '}
+              <strong className="text-[#F1F5F9]">PF-49</strong>,{' '}
+              <strong className="text-[#F1F5F9]">PF-KONTROL8</strong>, and dual{' '}
+              <strong className="text-[#F1F5F9]">Pearl DD-1200</strong> turntables.
             </p>
           </div>
 
           <button
             type="button"
-            onClick={() => onOpenLightbox('daw-32unit-catalog')}
-            className="inline-flex items-center gap-2 self-start lg:self-end px-4 py-2.5 rounded border border-[#1E2534] hover:border-[#06B6D4] bg-[#11151E] text-xs font-mono text-[#F3F4F6] transition-colors cursor-pointer"
+            onClick={() => onOpenLightbox('desktop-armory-vault')}
+            className="inline-flex items-center gap-2 self-start lg:self-end px-4 py-2.5 rounded border border-[#1E2638] hover:border-[#38BDF8] bg-[#10141F] text-xs font-mono text-[#F1F5F9] transition-colors cursor-pointer"
           >
-            <Maximize2 className="w-3.5 h-3.5 text-[#06B6D4]" aria-hidden="true" />
-            <span>View Full 4×8 Catalog Screenshot</span>
+            <Maximize2 className="w-3.5 h-3.5 text-[#38BDF8]" aria-hidden="true" />
+            <span>Preview the 21 Free In-App Packs</span>
           </button>
         </div>
 
-        {/* 4 Flagship Hardware Spotlight Cards with Real Captures */}
+        {/* 4 Flagship Spotlight Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
           {SPOTLIGHT_CARDS.map((card) => {
             const shot = SCREENSHOT_BY_ID[card.screenshotId];
@@ -124,13 +134,13 @@ export const HardwareCatalogSuite: React.FC<HardwareCatalogSuiteProps> = ({
             return (
               <article
                 key={card.title}
-                className="rounded-xl border border-[#1E2534] bg-[#11151E] overflow-hidden flex flex-col hover:border-[#06B6D4]/50 transition-colors"
+                className="rounded-xl titanium-panel overflow-hidden flex flex-col hover:border-[#38BDF8]/50 transition-colors"
               >
                 <button
                   type="button"
                   onClick={() => onOpenLightbox(shot.id)}
-                  aria-label={`Inspect ${card.title} screenshot in lightbox`}
-                  className="relative block w-full bg-[#080A0F] overflow-hidden cursor-zoom-in group"
+                  aria-label={`Zoom ${card.title} screenshot`}
+                  className="relative block w-full bg-[#07090F] overflow-hidden cursor-zoom-in group"
                 >
                   <img
                     src={shot.src}
@@ -141,27 +151,30 @@ export const HardwareCatalogSuite: React.FC<HardwareCatalogSuiteProps> = ({
                     decoding="async"
                     className="w-full aspect-video object-cover object-center group-hover:scale-[1.015] transition-transform duration-300 block"
                   />
-                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#080A0F]/90 border border-[#1E2534] text-[10px] font-mono font-semibold text-[#F59E0B]">
+                  <span
+                    className="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#07090F]/90 border border-[#1E2638] text-[10px] font-mono font-semibold"
+                    style={{ color: card.accent }}
+                  >
                     {card.unitLabel}
                   </span>
                 </button>
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="text-base sm:text-lg font-bold text-[#F3F4F6] mb-2">
+                    <h3 className="text-base sm:text-lg font-bold text-[#F1F5F9] mb-1.5">
                       {card.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#8E9BB0] leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#94A3B8] leading-relaxed">
                       {card.description}
                     </p>
                   </div>
-                  <div className="pt-3 mt-4 border-t border-[#1E2534] flex items-center justify-between font-mono text-[11px]">
-                    <span className="text-[#8E9BB0]">CryEngine DX11 PBR · Native C++26</span>
+                  <div className="pt-3 mt-4 border-t border-[#1E2638] flex items-center justify-between font-mono text-[11px]">
+                    <span className="text-[#94A3B8]">Included Built-In</span>
                     <button
                       type="button"
                       onClick={() => onOpenLightbox(shot.id)}
-                      className="text-[#06B6D4] hover:underline cursor-pointer"
+                      className="text-[#38BDF8] hover:underline cursor-pointer"
                     >
-                      Zoom Capture →
+                      View Full Size →
                     </button>
                   </div>
                 </div>
@@ -171,10 +184,10 @@ export const HardwareCatalogSuite: React.FC<HardwareCatalogSuiteProps> = ({
         </div>
 
         {/* Filter Bar & Live Search for All 32 Units */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#1E2534] mb-6">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#1E2638] mb-6">
           <div
             role="tablist"
-            aria-label="Filter 32 hardware suite units by category"
+            aria-label="Filter built-in instruments and effects by category"
             {...({ focusgroup: 'tablist nomemory' } as Record<string, string>)}
             onKeyDown={handleTabKeyDown}
             className="flex items-center gap-1 overflow-x-auto pf-tablist-scroll"
@@ -197,8 +210,8 @@ export const HardwareCatalogSuite: React.FC<HardwareCatalogSuiteProps> = ({
                   style={{ '--tab-accent': tab.accent } as React.CSSProperties}
                   className={`pf-tab px-3.5 py-2 text-xs font-mono whitespace-nowrap transition-colors cursor-pointer ${
                     selected
-                      ? 'text-[#F3F4F6] bg-[#11151E]'
-                      : 'text-[#8E9BB0] hover:text-[#F3F4F6]'
+                      ? 'text-[#F1F5F9] bg-[#10141F]'
+                      : 'text-[#94A3B8] hover:text-[#F1F5F9]'
                   }`}
                 >
                   {tab.label}
@@ -209,21 +222,21 @@ export const HardwareCatalogSuite: React.FC<HardwareCatalogSuiteProps> = ({
 
           <div className="relative w-full lg:w-72">
             <Search
-              className="w-3.5 h-3.5 text-[#8E9BB0] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+              className="w-3.5 h-3.5 text-[#94A3B8] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden="true"
             />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Filter 32 units (e.g. PFFFT, Tube, SSL)..."
-              aria-label="Filter the 32 built-in hardware units"
-              className="w-full pl-9 pr-3 py-2 rounded bg-[#11151E] border border-[#1E2534] focus:border-[#06B6D4] focus:outline-none text-xs font-mono text-[#F3F4F6] placeholder:text-[#8E9BB0]/70"
+              placeholder="Search synths, drums, FX..."
+              aria-label="Search all 32 built-in synths, drums, and effects"
+              className="w-full pl-9 pr-3 py-2 rounded bg-[#10141F] border border-[#1E2638] focus:border-[#38BDF8] focus:outline-none text-xs font-mono text-[#F1F5F9] placeholder:text-[#94A3B8]/70"
             />
           </div>
         </div>
 
-        {/* 32-Unit Compact Precision Grid */}
+        {/* 32-Unit Compact Grid */}
         <div
           role="tabpanel"
           aria-labelledby={`suite-tab-${activeTier}`}
@@ -232,14 +245,14 @@ export const HardwareCatalogSuite: React.FC<HardwareCatalogSuiteProps> = ({
           {filteredUnits.map((unit) => {
             const tierAccent =
               unit.tier === 'sound-design'
-                ? '#F59E0B'
+                ? '#F43F5E'
                 : unit.tier === 'mixing-mastering'
-                  ? '#06B6D4'
-                  : '#F59E0B';
+                  ? '#38BDF8'
+                  : '#A855F7';
             return (
               <div
                 key={unit.number}
-                className="p-4 rounded-lg bg-[#11151E] border border-[#1E2534] hover:border-[#2C364A] transition-colors flex flex-col justify-between"
+                className="p-4 rounded-lg titanium-panel hover:border-[#2E3A54] transition-colors flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 font-mono text-[10px] mb-2">
@@ -250,17 +263,17 @@ export const HardwareCatalogSuite: React.FC<HardwareCatalogSuiteProps> = ({
                       #{String(unit.number).padStart(2, '0')}
                     </span>
                     {unit.isFlagshipNew ? (
-                      <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#F59E0B]/15 border border-[#F59E0B]/50 text-[#F59E0B] font-semibold">
+                      <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#A855F7]/15 border border-[#A855F7]/50 text-[#D8B4FE] font-semibold">
                         <Sparkles className="w-2.5 h-2.5" aria-hidden="true" />
-                        NEW
+                        FEATURED
                       </span>
                     ) : unit.alias ? (
-                      <span className="text-[#8E9BB0] truncate">{unit.alias}</span>
+                      <span className="text-[#94A3B8] truncate">{unit.alias}</span>
                     ) : null}
                   </div>
 
-                  <h3 className="text-sm font-bold text-[#F3F4F6] mb-1.5">{unit.name}</h3>
-                  <p className="text-xs text-[#8E9BB0] leading-relaxed mb-3">{unit.summary}</p>
+                  <h3 className="text-sm font-bold text-[#F1F5F9] mb-1.5">{unit.name}</h3>
+                  <p className="text-xs text-[#94A3B8] leading-relaxed mb-3">{unit.summary}</p>
                 </div>
 
                 <div>
@@ -268,7 +281,7 @@ export const HardwareCatalogSuite: React.FC<HardwareCatalogSuiteProps> = ({
                     {unit.highlights.map((tag) => (
                       <span
                         key={tag}
-                        className="px-1.5 py-0.5 rounded bg-[#080A0F] border border-[#1E2534] text-[10px] font-mono text-[#8E9BB0]"
+                        className="px-1.5 py-0.5 rounded bg-[#07090F] border border-[#1E2638] text-[10px] font-mono text-[#94A3B8]"
                       >
                         {tag}
                       </span>
@@ -278,9 +291,9 @@ export const HardwareCatalogSuite: React.FC<HardwareCatalogSuiteProps> = ({
                     <button
                       type="button"
                       onClick={() => onOpenLightbox(unit.screenshotId!)}
-                      className="text-[11px] font-mono text-[#06B6D4] hover:underline cursor-pointer"
+                      className="text-[11px] font-mono text-[#38BDF8] hover:underline cursor-pointer"
                     >
-                      View Real Capture →
+                      See Screenshot →
                     </button>
                   )}
                 </div>
@@ -290,8 +303,8 @@ export const HardwareCatalogSuite: React.FC<HardwareCatalogSuiteProps> = ({
         </div>
 
         {filteredUnits.length === 0 && (
-          <div className="p-8 text-center rounded-lg border border-[#1E2534] bg-[#11151E] font-mono text-xs text-[#8E9BB0]">
-            No hardware units matched &ldquo;{query}&rdquo;. Clear search to view all 32 units.
+          <div className="p-8 text-center rounded-lg border border-[#1E2638] bg-[#10141F] font-mono text-xs text-[#94A3B8]">
+            No gear matched &ldquo;{query}&rdquo;. Clear search to browse all 32 units.
           </div>
         )}
       </div>

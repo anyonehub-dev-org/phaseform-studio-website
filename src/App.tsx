@@ -33,7 +33,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#080A0F] text-[#F3F4F6] flex flex-col font-sans selection:bg-[#06B6D4]/25 selection:text-[#06B6D4]">
+    <div className="min-h-screen bg-[#07090F] text-[#F1F5F9] flex flex-col font-sans selection:bg-[#38BDF8]/25 selection:text-[#38BDF8]">
       <StudioHeader
         activeSection={activeSection}
         onScrollToSection={scrollToSection}

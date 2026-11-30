@@ -33,7 +33,6 @@ export const ScreenshotLightbox: React.FC<ScreenshotLightboxProps> = ({
     : -1;
   const activeShot = activeIndex >= 0 ? screenshots[activeIndex] : null;
 
-  // Sync native <dialog> showModal() lifecycle with activeId
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -48,12 +47,10 @@ export const ScreenshotLightbox: React.FC<ScreenshotLightboxProps> = ({
     }
   }, [activeShot]);
 
-  // Reset zoom whenever navigating to another screenshot
   useEffect(() => {
     setZoomed(false);
   }, [activeId]);
 
-  // Native close event sync + Safari closedby="any" pointer-bounds light-dismiss fallback
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -64,7 +61,6 @@ export const ScreenshotLightbox: React.FC<ScreenshotLightboxProps> = ({
     };
     dialog.addEventListener('close', handleNativeClose);
 
-    // Fallback light-dismiss for browsers without HTMLDialogElement.prototype.closedBy (e.g., Safari)
     const supportsClosedBy =
       typeof HTMLDialogElement !== 'undefined' &&
       'closedBy' in HTMLDialogElement.prototype;
@@ -116,7 +112,6 @@ export const ScreenshotLightbox: React.FC<ScreenshotLightboxProps> = ({
     onSelect(screenshots[nextIdx].id);
   };
 
-  // Arrow key navigation inside open modal (Esc is natively handled by <dialog>)
   const handleDialogKeyDown = (e: React.KeyboardEvent<HTMLDialogElement>) => {
     if (!activeShot) return;
     if (e.key === 'ArrowLeft') {
@@ -143,25 +138,25 @@ export const ScreenshotLightbox: React.FC<ScreenshotLightboxProps> = ({
       className="pf-lightbox"
     >
       {activeShot && (
-        <div className="rounded-xl border border-[#2C364A] bg-[#080A0F] shadow-2xl overflow-hidden flex flex-col max-h-[92dvh]">
+        <div className="rounded-xl border border-[#2E3A54] bg-[#07090F] shadow-2xl overflow-hidden flex flex-col max-h-[92dvh]">
           {/* Top Inspector Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-[#11151E] border-b border-[#1E2534]">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-[#10141F] border-b border-[#1E2638]">
             <div className="flex items-center gap-3 min-w-0">
               <span
-                className="px-2 py-0.5 rounded text-[10px] font-mono font-bold border border-[#1E2534] bg-[#080A0F] shrink-0"
+                className="px-2 py-0.5 rounded text-[10px] font-mono font-bold border border-[#1E2638] bg-[#07090F] shrink-0"
                 style={{
-                  color: activeShot.platform === 'midi' ? '#F59E0B' : '#06B6D4',
+                  color: activeShot.platform === 'midi' ? '#A855F7' : '#38BDF8',
                 }}
               >
                 {activeShot.badge}
               </span>
               <h2
                 id={titleId}
-                className="text-xs sm:text-sm font-bold text-[#F3F4F6] truncate"
+                className="text-xs sm:text-sm font-bold text-[#F1F5F9] truncate"
               >
                 {activeShot.title}
               </h2>
-              <span className="hidden md:inline text-[11px] font-mono text-[#8E9BB0] tabular-nums shrink-0">
+              <span className="hidden md:inline text-[11px] font-mono text-[#94A3B8] tabular-nums shrink-0">
                 {activeIndex + 1} / {screenshots.length} · {activeShot.width}×{activeShot.height}
               </span>
             </div>
@@ -171,7 +166,7 @@ export const ScreenshotLightbox: React.FC<ScreenshotLightboxProps> = ({
                 type="button"
                 onClick={navigatePrev}
                 aria-label="Previous capture"
-                className="p-2 rounded border border-[#1E2534] bg-[#080A0F] hover:border-[#06B6D4] text-[#F3F4F6] transition-colors cursor-pointer"
+                className="p-2 rounded border border-[#1E2638] bg-[#07090F] hover:border-[#38BDF8] text-[#F1F5F9] transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -179,7 +174,7 @@ export const ScreenshotLightbox: React.FC<ScreenshotLightboxProps> = ({
                 type="button"
                 onClick={navigateNext}
                 aria-label="Next capture"
-                className="p-2 rounded border border-[#1E2534] bg-[#080A0F] hover:border-[#06B6D4] text-[#F3F4F6] transition-colors cursor-pointer"
+                className="p-2 rounded border border-[#1E2638] bg-[#07090F] hover:border-[#38BDF8] text-[#F1F5F9] transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -189,8 +184,8 @@ export const ScreenshotLightbox: React.FC<ScreenshotLightboxProps> = ({
                 aria-label={zoomed ? 'Reset zoom to fit' : 'Zoom in to inspect detail'}
                 className={`inline-flex items-center gap-1.5 px-2.5 py-2 rounded border text-[11px] transition-colors cursor-pointer ${
                   zoomed
-                    ? 'border-[#F59E0B] bg-[#F59E0B]/15 text-[#F59E0B]'
-                    : 'border-[#1E2534] bg-[#080A0F] text-[#F3F4F6] hover:border-[#06B6D4]'
+                    ? 'border-[#A855F7] bg-[#A855F7]/20 text-[#D8B4FE]'
+                    : 'border-[#1E2638] bg-[#07090F] text-[#F1F5F9] hover:border-[#38BDF8]'
                 }`}
               >
                 {zoomed ? (
@@ -210,7 +205,7 @@ export const ScreenshotLightbox: React.FC<ScreenshotLightboxProps> = ({
                   type="button"
                   onClick={() => setZoomed(false)}
                   aria-label="Reset zoom"
-                  className="p-2 rounded border border-[#1E2534] bg-[#080A0F] text-[#8E9BB0] hover:text-[#F3F4F6] cursor-pointer"
+                  className="p-2 rounded border border-[#1E2638] bg-[#07090F] text-[#94A3B8] hover:text-[#F1F5F9] cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                 </button>
@@ -221,7 +216,7 @@ export const ScreenshotLightbox: React.FC<ScreenshotLightboxProps> = ({
                 autoFocus
                 onClick={() => dialogRef.current?.close()}
                 aria-label="Close lightbox"
-                className="p-2 rounded border border-[#1E2534] bg-[#080A0F] hover:border-[#F59E0B] text-[#F3F4F6] transition-colors cursor-pointer"
+                className="p-2 rounded border border-[#1E2638] bg-[#07090F] hover:border-[#F43F5E] text-[#F1F5F9] transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -229,7 +224,7 @@ export const ScreenshotLightbox: React.FC<ScreenshotLightboxProps> = ({
           </div>
 
           {/* High-Resolution Image Viewport */}
-          <div className="flex-1 overflow-auto bg-[#05070B] flex items-center justify-center p-2 sm:p-4">
+          <div className="flex-1 overflow-auto bg-[#04060B] flex items-center justify-center p-2 sm:p-4">
             <img
               src={activeShot.src}
               alt={activeShot.title}
@@ -238,23 +233,23 @@ export const ScreenshotLightbox: React.FC<ScreenshotLightboxProps> = ({
               onClick={() => setZoomed((z) => !z)}
               className={
                 zoomed
-                  ? 'max-w-none w-[165%] sm:w-[140%] h-auto cursor-zoom-out rounded border border-[#1E2534]'
-                  : 'max-h-[68dvh] max-w-full w-auto h-auto object-contain cursor-zoom-in rounded border border-[#1E2534]'
+                  ? 'max-w-none w-[165%] sm:w-[140%] h-auto cursor-zoom-out rounded border border-[#1E2638]'
+                  : 'max-h-[68dvh] max-w-full w-auto h-auto object-contain cursor-zoom-in rounded border border-[#1E2638]'
               }
             />
           </div>
 
           {/* Caption & Keyboard Hint Bar */}
-          <div className="px-4 sm:px-6 py-3.5 bg-[#11151E] border-t border-[#1E2534] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="px-4 sm:px-6 py-3.5 bg-[#10141F] border-t border-[#1E2638] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div>
-              <div className="text-[11px] font-mono text-[#06B6D4] mb-0.5">
+              <div className="text-[11px] font-mono text-[#38BDF8] mb-0.5">
                 {activeShot.subtitle}
               </div>
-              <p className="text-xs text-[#8E9BB0] leading-relaxed max-w-4xl">
+              <p className="text-xs text-[#94A3B8] leading-relaxed max-w-4xl">
                 {activeShot.caption}
               </p>
             </div>
-            <div className="text-[10px] font-mono text-[#8E9BB0] shrink-0">
+            <div className="text-[10px] font-mono text-[#94A3B8] shrink-0">
               ← / → Navigate · Click Image to Zoom · Esc or Click Backdrop to Close
             </div>
           </div>

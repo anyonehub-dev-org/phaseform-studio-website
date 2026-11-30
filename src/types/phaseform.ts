@@ -42,10 +42,10 @@ export interface HardwareUnit {
   isFlagshipNew?: boolean;
 }
 
-export interface CryFxShaderSpec {
-  filename: string;
+export interface StudioPillarSpec {
+  tag: string;
   title: string;
-  accent: 'cyan' | 'amber';
+  accent: 'sapphire' | 'crimson' | 'violet';
   description: string;
   details: string[];
 }

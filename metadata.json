@@ -1,5 +1,5 @@
 {
-  "name": "PhaseForm Studio & MIDI Deck // Anyone-Hub LLC",
-  "description": "Flagship C++26 Desktop DAW with CryEngine 5.7.1 DirectX 11 PBR rendering, lock-free headless JUCE 9.0.5 / AVX2 DSP spine, 32-unit hardware suite, and PhaseForm MIDI Deck Android companion.",
+  "name": "PhaseForm Studio & Android Companion // Anyone-Hub LLC",
+  "description": "Tactile 3D Windows music production DAW and wireless Android studio controller & standalone beatmaker — heavyweight bass synths, PF-909 drums, Pearl DD-1200 turntables, 5-stem crowd-clean splitting, 860+ studio sounds, and 21 free in-app packs. Zero subscriptions.",
   "requestFramePermissions": []
 }

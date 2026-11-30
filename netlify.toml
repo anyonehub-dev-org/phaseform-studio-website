@@ -1,11 +1,12 @@
 [[redirects]]
-  from = "/phaseform/*"
-  to = "https://anyonehubtech.tailaf5a67.ts.net/phaseform/:splat"
+  from = "/phaseform/PhaseFormStudio_Setup.exe"
+  to = "https://drive.usercontent.google.com/download?id=1upm8hyRSLrC3y8dPs0NhhffuGhZ2tfcX&export=download&confirm=t"
   status = 302
+  force = true
 
 [[redirects]]
-  from = "/sample-packs/*"
-  to = "https://anyonehubtech.tailaf5a67.ts.net/sample-packs/:splat"
+  from = "/phaseform/*"
+  to = "https://anyonehubtech.tailaf5a67.ts.net/phaseform/:splat"
   status = 302
 
 [[redirects]]

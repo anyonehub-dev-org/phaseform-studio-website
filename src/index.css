@@ -5,15 +5,17 @@
 @theme {
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-  --color-obsidian: #080A0F;
-  --color-slate-panel: #11151E;
-  --color-slate-elevated: #161C28;
-  --color-hairline: #1E2534;
-  --color-hairline-strong: #2C364A;
-  --color-telemetry: #8E9BB0;
-  --color-alabaster: #F3F4F6;
-  --color-signal-cyan: #06B6D4;
-  --color-signal-amber: #F59E0B;
+  --color-obsidian: #07090F;
+  --color-titanium: #10141F;
+  --color-titanium-elevated: #161C2B;
+  --color-hairline: #1E2638;
+  --color-hairline-strong: #2E3A54;
+  --color-telemetry: #94A3B8;
+  --color-alabaster: #F1F5F9;
+  --color-jewel-sapphire: #38BDF8;
+  --color-jewel-cobalt: #2563EB;
+  --color-jewel-crimson: #F43F5E;
+  --color-jewel-violet: #A855F7;
 }
 
 :root {
@@ -22,30 +24,37 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #080A0F;
+  background-color: #07090F;
 }
 
 body {
   font-family: var(--font-sans);
-  background-color: #080A0F;
-  color: #F3F4F6;
+  background-color: #07090F;
+  color: #F1F5F9;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Precision studio hairline chassis grid */
+/* Precision forged-obsidian & machined-titanium hairline grid */
 .bg-studio-grid {
   background-size: 28px 28px;
   background-image:
-    linear-gradient(to right, rgba(142, 155, 176, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(142, 155, 176, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
 }
 
 .bg-studio-dots {
   background-size: 16px 16px;
-  background-image: radial-gradient(rgba(142, 155, 176, 0.1) 1px, transparent 0);
+  background-image: radial-gradient(rgba(148, 163, 184, 0.1) 1px, transparent 0);
+}
+
+/* Subtle machined-titanium top bezel sheen */
+.titanium-panel {
+  background-color: #10141F;
+  border: 1px solid #1E2638;
+  box-shadow: inset 0 1px 0 rgba(241, 245, 249, 0.04);
 }
 
 /* Native <dialog> modal scroll containment & backdrop styling */
@@ -57,7 +66,7 @@ dialog.pf-lightbox {
   max-width: min(96vw, 1440px);
   max-height: 94dvh;
   width: 100%;
-  color: #F3F4F6;
+  color: #F1F5F9;
   overflow: visible;
 }
 
@@ -66,7 +75,7 @@ dialog.pf-lightbox:modal {
 }
 
 dialog.pf-lightbox::backdrop {
-  background-color: rgba(4, 6, 10, 0.88);
+  background-color: rgba(4, 6, 12, 0.9);
   backdrop-filter: blur(8px);
   overflow: hidden;
   overscroll-behavior: contain;
@@ -81,7 +90,7 @@ dialog.pf-lightbox::backdrop {
   content: "";
   position: absolute;
   inset: auto 0 0;
-  border-block-end: 2px solid var(--tab-accent, #06B6D4);
+  border-block-end: 2px solid var(--tab-accent, #38BDF8);
 }
 
 /* Hide horizontal scrollbar on compact tab strips while preserving scrollability */
@@ -100,16 +109,16 @@ dialog.pf-lightbox::backdrop {
 }
 
 ::-webkit-scrollbar-track {
-  background: #080A0F;
+  background: #07090F;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1E2534;
+  background: #1E2638;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #2C364A;
+  background: #2E3A54;
 }
 
 @media (prefers-reduced-motion: reduce) {

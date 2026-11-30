@@ -5,10 +5,10 @@ import { BRAND_ASSETS, CONTACT_INFO } from '../constants/assets';
 
 export const StudioFooter: React.FC = () => {
   return (
-    <footer className="w-full bg-[#080A0F] border-t border-[#1E2534] pt-12 pb-14 font-mono text-xs">
+    <footer className="w-full bg-[#07090F] border-t border-[#1E2638] pt-12 pb-14 font-mono text-xs">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-[#1E2534]">
-          {/* Column 1: Brand & Lead Engineer */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-[#1E2638]">
+          {/* Column 1: Brand & Builder */}
           <div className="space-y-3">
             <div className="flex items-center gap-3">
               <img
@@ -17,84 +17,92 @@ export const StudioFooter: React.FC = () => {
                 width={32}
                 height={32}
                 loading="lazy"
-                className="w-8 h-8 rounded border border-[#1E2534] object-cover"
+                className="w-8 h-8 rounded border border-[#2E3A54] object-cover"
               />
-              <span className="text-sm font-bold text-[#F3F4F6] tracking-tight">
+              <span className="text-sm font-bold text-[#F1F5F9] tracking-tight">
                 {CONTACT_INFO.company}
               </span>
             </div>
-            <p className="text-xs text-[#8E9BB0] leading-relaxed font-sans">
-              PhaseForm Studio &amp; PhaseForm MIDI Deck — built in C++26, CryEngine 5.7.1 DirectX
-              11 PBR, and headless JUCE 9.0.5 / AVX2 DSP for Windows 10/11 x64 and Android.
+            <p className="text-xs text-[#94A3B8] leading-relaxed font-sans">
+              PhaseForm Studio for Windows &amp; Android — tactile 3D music production, 32 built-in
+              synths &amp; mixers, 860+ studio sounds, and 21 free in-app packs with zero
+              subscriptions.
             </p>
-            <div className="text-[11px] text-[#8E9BB0]">
-              Built by <span className="text-[#F3F4F6]">{CONTACT_INFO.leadEngineer}</span> at{' '}
+            <div className="text-[11px] text-[#94A3B8]">
+              Built by <span className="text-[#F1F5F9]">{CONTACT_INFO.leadEngineer}</span> at{' '}
               {CONTACT_INFO.company}.
             </div>
           </div>
 
-          {/* Column 2: Showcase Navigation */}
+          {/* Column 2: Explore */}
           <div className="space-y-2.5">
-            <div className="text-xs font-semibold text-[#F3F4F6] uppercase tracking-wider">
-              Platform Overview
+            <div className="text-xs font-semibold text-[#F1F5F9] uppercase tracking-wider">
+              Explore Studio
             </div>
-            <ul className="space-y-1.5 text-[#8E9BB0]">
+            <ul className="space-y-1.5 text-[#94A3B8]">
               <li>
-                <a href="#architecture" className="hover:text-[#06B6D4] transition-colors">
-                  Core C++26 &amp; CryEngine Architecture
+                <a href="#architecture" className="hover:text-[#38BDF8] transition-colors">
+                  Speed, Sound &amp; 6 Studio Looks
                 </a>
               </li>
               <li>
-                <a href="#hardware-suite" className="hover:text-[#06B6D4] transition-colors">
-                  32-Unit (4×8) 3D Hardware Suite
+                <a href="#hardware-suite" className="hover:text-[#38BDF8] transition-colors">
+                  32 Built-In Synths, Drums &amp; FX
                 </a>
               </li>
               <li>
-                <a href="#workflows" className="hover:text-[#06B6D4] transition-colors">
-                  Arranger, Piano Roll &amp; AI Demix
+                <a href="#workflows" className="hover:text-[#38BDF8] transition-colors">
+                  5-Stem Crowd Clean &amp; 21 Free Packs
                 </a>
               </li>
               <li>
-                <a href="#gallery" className="hover:text-[#06B6D4] transition-colors">
-                  Curated High-DPI Captures
+                <a href="#gallery" className="hover:text-[#38BDF8] transition-colors">
+                  Real Studio Screenshots
                 </a>
               </li>
               <li>
-                <a href="#midi-deck" className="hover:text-[#06B6D4] transition-colors">
-                  PhaseForm MIDI Deck Companion
+                <a href="#midi-deck" className="hover:text-[#38BDF8] transition-colors">
+                  Android Companion App
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: Android App Verification */}
+          {/* Column 3: Platforms & Links */}
           <div className="space-y-2.5">
-            <div className="text-xs font-semibold text-[#F3F4F6] uppercase tracking-wider">
-              Platform Verification
+            <div className="text-xs font-semibold text-[#F1F5F9] uppercase tracking-wider">
+              Platforms
             </div>
-            <ul className="space-y-2 text-[#8E9BB0]">
-              <li className="flex items-center gap-2">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#06B6D4] shrink-0" aria-hidden="true" />
+            <ul className="space-y-2 text-[#94A3B8]">
+              <li className="text-[11px]">
+                Desktop: <span className="text-[#F1F5F9]">Windows 10 / 11 (v2.4)</span>
+              </li>
+              <li>
                 <a
-                  href={CONTACT_INFO.assetLinksPath}
-                  className="hover:text-[#06B6D4] transition-colors break-all"
+                  href={CONTACT_INFO.googlePlayUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-[#38BDF8] transition-colors"
                 >
-                  /.well-known/assetlinks.json
+                  <span>Android Companion on Google Play</span>
+                  <ExternalLink className="w-3 h-3" aria-hidden="true" />
                 </a>
               </li>
-              <li className="text-[11px]">
-                Android Package:{' '}
-                <span className="text-[#F3F4F6]">{CONTACT_INFO.androidPackage}</span>
-              </li>
-              <li className="text-[11px]">
-                Desktop Host: <span className="text-[#F3F4F6]">Windows 10 / 11 (64-bit)</span>
+              <li className="flex items-center gap-2">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" aria-hidden="true" />
+                <a
+                  href={CONTACT_INFO.assetLinksPath}
+                  className="hover:text-[#38BDF8] transition-colors break-all"
+                >
+                  App Link Verification
+                </a>
               </li>
               <li>
                 <a
                   href="https://anyonehub.tech"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-[#06B6D4] transition-colors"
+                  className="inline-flex items-center gap-1 hover:text-[#38BDF8] transition-colors"
                 >
                   <span>anyonehub.tech</span>
                   <ExternalLink className="w-3 h-3" aria-hidden="true" />
@@ -103,18 +111,17 @@ export const StudioFooter: React.FC = () => {
             </ul>
           </div>
 
-          {/* Column 4: Direct Lead Engineer Contact */}
+          {/* Column 4: Direct Contact */}
           <div className="space-y-2.5">
-            <div className="text-xs font-semibold text-[#F3F4F6] uppercase tracking-wider">
-              Direct Engineer Feedback
+            <div className="text-xs font-semibold text-[#F1F5F9] uppercase tracking-wider">
+              Direct Support &amp; Ideas
             </div>
-            <p className="text-xs text-[#8E9BB0] leading-relaxed font-sans">
-              Send feature requests, DSP module ideas, and workflow feedback straight to the lead
-              engineer&apos;s inbox.
+            <p className="text-xs text-[#94A3B8] leading-relaxed font-sans">
+              Have a question, feature wish, or sound pack idea? Send a note straight to Tom.
             </p>
             <a
               href={`mailto:${CONTACT_INFO.engineerEmail}`}
-              className="inline-flex items-center gap-2 text-[#06B6D4] hover:underline break-all"
+              className="inline-flex items-center gap-2 text-[#38BDF8] hover:underline break-all"
             >
               <Mail className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>{CONTACT_INFO.engineerEmail}</span>
@@ -122,15 +129,15 @@ export const StudioFooter: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom Copyright & Engineering Spec Line */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[#8E9BB0] text-[11px]">
+        {/* Bottom Copyright Line */}
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[#94A3B8] text-[11px]">
           <div>Copyright (c) 2024-2026 Anyone-Hub LLC. All rights reserved.</div>
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <span>C++26 + AVX2 DSP</span>
+            <span>Windows Desktop &amp; Android Companion</span>
             <span>&middot;</span>
-            <span>CryEngine 5.7.1 DX11 PBR</span>
+            <span>32 Built-In Instruments &amp; FX</span>
             <span>&middot;</span>
-            <span>Out-of-Process VST3 &amp; CLAP 1.2</span>
+            <span>Zero Subscriptions</span>
           </div>
         </div>
       </div>

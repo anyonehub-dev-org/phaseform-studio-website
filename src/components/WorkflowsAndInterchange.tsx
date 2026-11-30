@@ -8,46 +8,46 @@ interface WorkflowsAndInterchangeProps {
   onOpenLightbox: (screenshotId: string) => void;
 }
 
+const ACCENTS = ['#38BDF8', '#F43F5E', '#A855F7', '#38BDF8'] as const;
+
 export const WorkflowsAndInterchange: React.FC<WorkflowsAndInterchangeProps> = ({
   onOpenLightbox,
 }) => {
   return (
     <section
       id="workflows"
-      className="w-full py-16 sm:py-20 bg-[#080A0F] border-b border-[#1E2534]"
+      className="w-full py-16 sm:py-20 bg-[#07090F] border-b border-[#1E2638]"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6">
         <div className="max-w-3xl mb-10">
-          <div className="text-xs font-mono uppercase tracking-[0.16em] text-[#06B6D4] mb-2">
-            [03 // NEXT-GEN ARRANGER, PIANO ROLL, AI DEMIX &amp; INTERCHANGE]
+          <div className="text-xs font-mono uppercase tracking-[0.16em] text-[#38BDF8] mb-2">
+            FAST CREATIVE WORKFLOWS
           </div>
-          <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#F3F4F6] mb-3">
-            High-Velocity Studio Workflows Built for Modern Sound Design
+          <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#F1F5F9] mb-3">
+            Go From Rough Idea to Finished Track in Record Time
           </h2>
-          <p className="text-sm sm:text-base text-[#8E9BB0] leading-relaxed">
-            From sample-exact WSOLA clip warping, loop-record swipe comping, and non-destructive
-            Track Freeze to hybrid ONNX/STFT 4-stem separation, microtonal Piano Roll editing,
-            24-dimension MFCC similarity matching, open{' '}
-            <code className="text-[#06B6D4] font-mono">.dawproject</code> interchange, and
-            zero-cable OBS/Discord broadcasting.
+          <p className="text-sm sm:text-base text-[#94A3B8] leading-relaxed">
+            Split any track into Vocals, Drums, Bass, and Synths — strip crowd noise out of live
+            festival rips — browse 860+ studio sounds and 21 free in-app packs — and stream live
+            studio audio straight to OBS or Discord in one click.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {WORKFLOW_CAPABILITIES.map((wf, index) => {
             const shot = SCREENSHOT_BY_ID[wf.screenshotId];
-            const accentHex = index % 2 === 0 ? '#06B6D4' : '#F59E0B';
+            const accentHex = ACCENTS[index % ACCENTS.length];
             return (
               <article
                 key={wf.id}
-                className="rounded-xl border border-[#1E2534] bg-[#11151E] overflow-hidden flex flex-col"
+                className="rounded-xl titanium-panel overflow-hidden flex flex-col"
               >
                 {shot && (
                   <button
                     type="button"
                     onClick={() => onOpenLightbox(shot.id)}
-                    aria-label={`Inspect capture for ${wf.title}`}
-                    className="relative block w-full bg-[#080A0F] overflow-hidden cursor-zoom-in group"
+                    aria-label={`View screenshot for ${wf.title}`}
+                    className="relative block w-full bg-[#07090F] overflow-hidden cursor-zoom-in group"
                   >
                     <img
                       src={shot.src}
@@ -59,27 +59,27 @@ export const WorkflowsAndInterchange: React.FC<WorkflowsAndInterchangeProps> = (
                       className="w-full aspect-video object-cover object-center group-hover:scale-[1.015] transition-transform duration-300 block"
                     />
                     <span
-                      className="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#080A0F]/90 border border-[#1E2534] text-[10px] font-mono font-bold"
+                      className="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#07090F]/90 border border-[#1E2638] text-[10px] font-mono font-bold"
                       style={{ color: accentHex }}
                     >
                       {wf.index}
                     </span>
-                    <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 px-2 py-1 rounded bg-[#080A0F]/85 border border-[#1E2534] text-[10px] font-mono text-[#F3F4F6]">
-                      <Maximize2 className="w-3 h-3 text-[#06B6D4]" aria-hidden="true" />
-                      <span>Inspect</span>
+                    <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 px-2 py-1 rounded bg-[#07090F]/85 border border-[#1E2638] text-[10px] font-mono text-[#F1F5F9]">
+                      <Maximize2 className="w-3 h-3 text-[#38BDF8]" aria-hidden="true" />
+                      <span>Zoom</span>
                     </span>
                   </button>
                 )}
 
                 <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="text-lg font-bold text-[#F3F4F6] mb-2">{wf.title}</h3>
-                    <p className="text-xs sm:text-sm text-[#8E9BB0] leading-relaxed mb-4">
+                    <h3 className="text-lg font-bold text-[#F1F5F9] mb-2">{wf.title}</h3>
+                    <p className="text-xs sm:text-sm text-[#94A3B8] leading-relaxed mb-4">
                       {wf.summary}
                     </p>
                   </div>
 
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-4 border-t border-[#1E2534] font-mono text-[11px] text-[#F3F4F6]">
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-4 border-t border-[#1E2638] font-mono text-[11px] text-[#F1F5F9]">
                     {wf.specs.map((spec) => (
                       <li key={spec} className="flex items-start gap-2">
                         <CheckCircle2
