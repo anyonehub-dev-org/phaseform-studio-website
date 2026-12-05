@@ -225,18 +225,21 @@ export const ScreenshotLightbox: React.FC<ScreenshotLightboxProps> = ({
 
           {/* High-Resolution Image Viewport */}
           <div className="flex-1 overflow-auto bg-[#04060B] flex items-center justify-center p-2 sm:p-4">
-            <img
-              src={activeShot.src}
-              alt={activeShot.title}
-              width={activeShot.width}
-              height={activeShot.height}
-              onClick={() => setZoomed((z) => !z)}
-              className={
-                zoomed
-                  ? 'max-w-none w-[165%] sm:w-[140%] h-auto cursor-zoom-out rounded border border-[#1E2638]'
-                  : 'max-h-[68dvh] max-w-full w-auto h-auto object-contain cursor-zoom-in rounded border border-[#1E2638]'
-              }
-            />
+            <picture className={zoomed ? 'block w-[165%] sm:w-[140%]' : 'contents'}>
+              {activeShot.webpSrc && <source srcSet={activeShot.webpSrc} type="image/webp" />}
+              <img
+                src={activeShot.src}
+                alt={activeShot.title}
+                width={activeShot.width}
+                height={activeShot.height}
+                onClick={() => setZoomed((z) => !z)}
+                className={
+                  zoomed
+                    ? 'max-w-none w-full h-auto cursor-zoom-out rounded border border-[#1E2638]'
+                    : 'max-h-[68dvh] max-w-full w-auto h-auto object-contain cursor-zoom-in rounded border border-[#1E2638]'
+                }
+              />
+            </picture>
           </div>
 
           {/* Caption & Keyboard Hint Bar */}

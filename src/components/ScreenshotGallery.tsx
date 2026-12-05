@@ -19,7 +19,7 @@ const FILTER_TABS: {
   { id: 'all', label: 'All Screenshots', count: CURATED_SCREENSHOTS.length, accent: '#38BDF8' },
   {
     id: 'daw',
-    label: 'Desktop Studio',
+    label: 'Desktop Studio (Win · Mac · Linux)',
     count: CURATED_SCREENSHOTS.filter((s) => s.platform === 'daw').length,
     accent: '#38BDF8',
   },
@@ -141,15 +141,18 @@ export const ScreenshotGallery: React.FC<ScreenshotGalleryProps> = ({
                   aria-label={`Open full-screen view for ${shot.title}`}
                   className="relative block w-full aspect-video bg-[#07090F] overflow-hidden cursor-zoom-in focus-visible:outline-2 focus-visible:outline-[#38BDF8]"
                 >
-                  <img
-                    src={shot.src}
-                    alt={shot.title}
-                    width={shot.width}
-                    height={shot.height}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-300 block"
-                  />
+                  <picture>
+                    {shot.webpSrc && <source srcSet={shot.webpSrc} type="image/webp" />}
+                    <img
+                      src={shot.src}
+                      alt={shot.title}
+                      width={shot.width}
+                      height={shot.height}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-300 block"
+                    />
+                  </picture>
 
                   <span
                     className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-[#07090F]/90 border border-[#1E2638] text-[10px] font-mono font-semibold"
@@ -178,7 +181,7 @@ export const ScreenshotGallery: React.FC<ScreenshotGalleryProps> = ({
                   <div className="pt-3 mt-3 border-t border-[#1E2638] flex items-center justify-between gap-2 font-mono text-[10px] text-[#94A3B8]">
                     <span>Click to Expand</span>
                     <span className="uppercase" style={{ color: badgeColor }}>
-                      {isMidi ? 'Android Companion' : 'Windows Desktop'}
+                      {isMidi ? 'Android Companion' : 'Win · macOS · Linux'}
                     </span>
                   </div>
                 </div>

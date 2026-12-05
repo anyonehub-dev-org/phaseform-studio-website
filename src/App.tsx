@@ -1,7 +1,8 @@
 // Copyright (c) 2024-2026 Anyone-Hub LLC. All rights reserved.
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useMemo } from 'react';
 import { StudioHeader } from './components/StudioHeader';
 import { HeroSection } from './components/HeroSection';
+import { CrossPlatformParityShowcase } from './components/CrossPlatformParityShowcase';
 import { CoreEngineArchitecture } from './components/CoreEngineArchitecture';
 import { HardwareCatalogSuite } from './components/HardwareCatalogSuite';
 import { WorkflowsAndInterchange } from './components/WorkflowsAndInterchange';
@@ -11,10 +12,16 @@ import { EngineerContactSection } from './components/EngineerContactSection';
 import { StudioFooter } from './components/StudioFooter';
 import { ScreenshotLightbox } from './components/ScreenshotLightbox';
 import { CURATED_SCREENSHOTS } from './constants/screenshots';
+import { PARITY_LIGHTBOX_ITEMS } from './constants/parity';
 
 export default function App() {
   const [activeSection, setActiveSection] = useState('hero');
   const [lightboxId, setLightboxId] = useState<string | null>(null);
+
+  const allLightboxShots = useMemo(
+    () => [...CURATED_SCREENSHOTS, ...PARITY_LIGHTBOX_ITEMS],
+    []
+  );
 
   const scrollToSection = useCallback((id: string) => {
     setActiveSection(id);
@@ -44,6 +51,7 @@ export default function App() {
           onScrollToSection={scrollToSection}
           onOpenLightbox={handleOpenLightbox}
         />
+        <CrossPlatformParityShowcase onOpenLightbox={handleOpenLightbox} />
         <CoreEngineArchitecture onOpenLightbox={handleOpenLightbox} />
         <HardwareCatalogSuite onOpenLightbox={handleOpenLightbox} />
         <WorkflowsAndInterchange onOpenLightbox={handleOpenLightbox} />
@@ -55,7 +63,7 @@ export default function App() {
       <StudioFooter />
 
       <ScreenshotLightbox
-        screenshots={CURATED_SCREENSHOTS}
+        screenshots={allLightboxShots}
         activeId={lightboxId}
         onSelect={handleOpenLightbox}
         onClose={handleCloseLightbox}

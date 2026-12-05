@@ -1,7 +1,7 @@
 // Copyright (c) 2024-2026 Anyone-Hub LLC. All rights reserved.
 import React, { useState, useMemo, useRef } from 'react';
 import { Maximize2, Search, Sparkles } from 'lucide-react';
-import { HARDWARE_UNITS_32 } from '../constants/catalog';
+import { HARDWARE_UNITS_34 } from '../constants/catalog';
 import { SCREENSHOT_BY_ID } from '../constants/screenshots';
 import type { HardwareSuiteTier } from '../types/phaseform';
 
@@ -12,10 +12,30 @@ interface HardwareCatalogSuiteProps {
 type TierFilter = 'all' | HardwareSuiteTier;
 
 const TIER_TABS: { id: TierFilter; label: string; count: number; accent: string }[] = [
-  { id: 'all', label: 'All 32 Units', count: 32, accent: '#38BDF8' },
-  { id: 'sound-design', label: 'Synths & Drums (8)', count: 8, accent: '#F43F5E' },
-  { id: 'mixing-mastering', label: 'Mixing, Stems & Master (18)', count: 18, accent: '#38BDF8' },
-  { id: 'performance-hosting', label: 'Keys, Pads & Decks (6)', count: 6, accent: '#A855F7' },
+  {
+    id: 'all',
+    label: `All ${HARDWARE_UNITS_34.length} Units`,
+    count: HARDWARE_UNITS_34.length,
+    accent: '#38BDF8',
+  },
+  {
+    id: 'sound-design',
+    label: `Synths & Drums (${HARDWARE_UNITS_34.filter((u) => u.tier === 'sound-design').length})`,
+    count: HARDWARE_UNITS_34.filter((u) => u.tier === 'sound-design').length,
+    accent: '#F43F5E',
+  },
+  {
+    id: 'mixing-mastering',
+    label: `Mixing, Stems & Master (${HARDWARE_UNITS_34.filter((u) => u.tier === 'mixing-mastering').length})`,
+    count: HARDWARE_UNITS_34.filter((u) => u.tier === 'mixing-mastering').length,
+    accent: '#38BDF8',
+  },
+  {
+    id: 'performance-hosting',
+    label: `Controllers, Decks & Tools (${HARDWARE_UNITS_34.filter((u) => u.tier === 'performance-hosting').length})`,
+    count: HARDWARE_UNITS_34.filter((u) => u.tier === 'performance-hosting').length,
+    accent: '#A855F7',
+  },
 ];
 
 const SPOTLIGHT_CARDS = [
@@ -24,7 +44,7 @@ const SPOTLIGHT_CARDS = [
     accent: '#38BDF8',
     title: 'PF-49 Keyboard & One-Window Studio',
     description:
-      '49 light-guide keys, 12 backlit drum pads, hands-on faders, and an XY morph pad docked right beneath your arrangement.',
+      '49 light-guide keys, 12 backlit drum pads, hands-on faders, and an XY morph pad docked right beneath your arrangement on Windows, macOS, and Linux.',
     screenshotId: 'desktop-hero-arranger-pf49',
   },
   {
@@ -32,7 +52,7 @@ const SPOTLIGHT_CARDS = [
     accent: '#F43F5E',
     title: 'PF-909 16-Step Drum Programming',
     description:
-      'Punch in iconic UK Dubstep, House, and Drum & Bass beats on glowing 16-step chase keys with 11 crisp drum voices.',
+      'Punch in iconic UK Dubstep, House, and Drum & Bass beats on glowing 16-step chase keys with 11 crisp drum voices and 30 live dials.',
     screenshotId: 'desktop-pf909-rhythm',
   },
   {
@@ -40,7 +60,7 @@ const SPOTLIGHT_CARDS = [
     accent: '#A855F7',
     title: 'FormantGrowl 2D Bass & Vocal Growl Rack',
     description:
-      'Sweep the center Growl/Morph fader across talking vowel peaks with a live spectral curve and tight club-ready sub bass.',
+      'Sweep the center Growl/Morph fader across talking vowel peaks with a live vowel curve and tight club-ready sub bass.',
     screenshotId: 'desktop-formant-growl-2d',
   },
   {
@@ -48,7 +68,7 @@ const SPOTLIGHT_CARDS = [
     accent: '#38BDF8',
     title: 'Pearl DD-1200 Dual 3D DJ Turntables',
     description:
-      'Drop loops or full tracks onto dual direct-drive 3D vinyl platters, scratch live, and cut across the built-in battle crossfader.',
+      'Drop loops or full tracks onto dual direct-drive 3D vinyl platters (or club CDJ-777 decks), scratch live, and cut across the built-in battle crossfader.',
     screenshotId: 'desktop-pearl-dd1200',
   },
 ] as const;
@@ -62,7 +82,7 @@ export const HardwareCatalogSuite: React.FC<HardwareCatalogSuiteProps> = ({
 
   const filteredUnits = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return HARDWARE_UNITS_32.filter((unit) => {
+    return HARDWARE_UNITS_34.filter((unit) => {
       if (activeTier !== 'all' && unit.tier !== activeTier) return false;
       if (!q) return true;
       return (
@@ -99,19 +119,20 @@ export const HardwareCatalogSuite: React.FC<HardwareCatalogSuiteProps> = ({
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="max-w-3xl">
             <div className="text-xs font-mono uppercase tracking-[0.16em] text-[#A855F7] mb-2">
-              32 BUILT-IN INSTRUMENTS, MIXERS &amp; FX
+              {HARDWARE_UNITS_34.length} BUILT-IN INSTRUMENTS, MIXERS &amp; FX — 100% INCLUDED FREE
             </div>
             <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#F1F5F9] mb-3">
               Heavyweight Synths, Classic 909 Drums, Dual Decks &amp; Pro Mixing
             </h2>
             <p className="text-sm sm:text-base text-[#94A3B8] leading-relaxed">
-              Everything you need to write, sound-design, mix, and master club-ready tracks is
-              built straight in — including <strong className="text-[#F1F5F9]">Square4</strong>,{' '}
+              Every single unit below ships active and unlocked inside PhaseForm Studio v2.4 with
+              zero paywalls — including <strong className="text-[#F1F5F9]">PF-909</strong>,{' '}
+              <strong className="text-[#F1F5F9]">PhaseForge WT-3D</strong>,{' '}
+              <strong className="text-[#F1F5F9]">Square4 Reactor</strong>,{' '}
               <strong className="text-[#F1F5F9]">FormantGrowl 2D</strong>,{' '}
-              <strong className="text-[#F1F5F9]">PhaseForge</strong>,{' '}
-              <strong className="text-[#F1F5F9]">PF-909</strong>,{' '}
-              <strong className="text-[#F1F5F9]">PF-49</strong>,{' '}
-              <strong className="text-[#F1F5F9]">PF-KONTROL8</strong>, and dual{' '}
+              <strong className="text-[#F1F5F9]">ShellForge-DR</strong>,{' '}
+              <strong className="text-[#F1F5F9]">Ordnance-X1</strong>,{' '}
+              <strong className="text-[#F1F5F9]">ChromaForge-32</strong>, and dual{' '}
               <strong className="text-[#F1F5F9]">Pearl DD-1200</strong> turntables.
             </p>
           </div>
@@ -142,15 +163,18 @@ export const HardwareCatalogSuite: React.FC<HardwareCatalogSuiteProps> = ({
                   aria-label={`Zoom ${card.title} screenshot`}
                   className="relative block w-full bg-[#07090F] overflow-hidden cursor-zoom-in group"
                 >
-                  <img
-                    src={shot.src}
-                    alt={shot.title}
-                    width={shot.width}
-                    height={shot.height}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full aspect-video object-cover object-center group-hover:scale-[1.015] transition-transform duration-300 block"
-                  />
+                  <picture>
+                    {shot.webpSrc && <source srcSet={shot.webpSrc} type="image/webp" />}
+                    <img
+                      src={shot.src}
+                      alt={shot.title}
+                      width={shot.width}
+                      height={shot.height}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full aspect-video object-cover object-center group-hover:scale-[1.015] transition-transform duration-300 block"
+                    />
+                  </picture>
                   <span
                     className="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#07090F]/90 border border-[#1E2638] text-[10px] font-mono font-semibold"
                     style={{ color: card.accent }}
@@ -168,7 +192,7 @@ export const HardwareCatalogSuite: React.FC<HardwareCatalogSuiteProps> = ({
                     </p>
                   </div>
                   <div className="pt-3 mt-4 border-t border-[#1E2638] flex items-center justify-between font-mono text-[11px]">
-                    <span className="text-[#94A3B8]">Included Built-In</span>
+                    <span className="text-[#94A3B8]">Included Free · Win · Mac · Linux</span>
                     <button
                       type="button"
                       onClick={() => onOpenLightbox(shot.id)}
@@ -183,7 +207,7 @@ export const HardwareCatalogSuite: React.FC<HardwareCatalogSuiteProps> = ({
           })}
         </div>
 
-        {/* Filter Bar & Live Search for All 32 Units */}
+        {/* Filter Bar & Live Search for All Shipped Units */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#1E2638] mb-6">
           <div
             role="tablist"
@@ -230,13 +254,13 @@ export const HardwareCatalogSuite: React.FC<HardwareCatalogSuiteProps> = ({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search synths, drums, FX..."
-              aria-label="Search all 32 built-in synths, drums, and effects"
+              aria-label={`Search all ${HARDWARE_UNITS_34.length} built-in synths, drums, and effects`}
               className="w-full pl-9 pr-3 py-2 rounded bg-[#10141F] border border-[#1E2638] focus:border-[#38BDF8] focus:outline-none text-xs font-mono text-[#F1F5F9] placeholder:text-[#94A3B8]/70"
             />
           </div>
         </div>
 
-        {/* 32-Unit Compact Grid */}
+        {/* Verified Shipped Units Grid */}
         <div
           role="tabpanel"
           aria-labelledby={`suite-tab-${activeTier}`}
@@ -304,7 +328,8 @@ export const HardwareCatalogSuite: React.FC<HardwareCatalogSuiteProps> = ({
 
         {filteredUnits.length === 0 && (
           <div className="p-8 text-center rounded-lg border border-[#1E2638] bg-[#10141F] font-mono text-xs text-[#94A3B8]">
-            No gear matched &ldquo;{query}&rdquo;. Clear search to browse all 32 units.
+            No gear matched &ldquo;{query}&rdquo;. Clear search to browse all{' '}
+            {HARDWARE_UNITS_34.length} units.
           </div>
         )}
       </div>

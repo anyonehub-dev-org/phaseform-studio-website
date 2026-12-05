@@ -12,6 +12,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { CURATED_SCREENSHOTS, SCREENSHOT_BY_ID } from '../constants/screenshots';
+import { HARDWARE_UNITS_34 } from '../constants/catalog';
 import { CONTACT_INFO } from '../constants/assets';
 import type { ScreenshotItem } from '../types/phaseform';
 
@@ -35,30 +36,30 @@ const MIDI_HERO_IDS = [
 
 const PRODUCER_HIGHLIGHTS = [
   {
-    label: 'REAL-TIME 3D STUDIO',
-    value: 'Feels Like Real Gear',
-    sub: '6 customizable studio looks · zero lag',
+    label: '5 TACTILE 3D STUDIOS',
+    value: 'Win · macOS · Linux Parity',
+    sub: 'Same hardware feel & 6 skins on every OS',
     accent: '#38BDF8',
     icon: Sparkles,
   },
   {
-    label: '32 BUILT-IN INSTRUMENTS & FX',
+    label: `${HARDWARE_UNITS_34.length} BUILT-IN SYNTHS & FX`,
     value: 'Synths, 909 Drums & Decks',
     sub: 'Square4 · FormantGrowl · PF-909 · DD-1200',
     accent: '#F43F5E',
     icon: Disc3,
   },
   {
-    label: '860+ SOUNDS + 21 FREE PACKS',
+    label: '862 WAVS · 16 STEMKITS · 21 PACKS',
     value: '5-Stem & Crowd Removal',
     sub: 'Split tracks & clean live festival rips',
     accent: '#A855F7',
     icon: Layers,
   },
   {
-    label: 'CRASH-PROOF & SUBSCRIPTION-FREE',
-    value: 'Safe VST3/CLAP + Android',
-    sub: 'Wireless pad/mixer app · zero subscriptions',
+    label: '100% FREE · ZERO PAYWALLS',
+    value: 'CLAP + Safe VST3 & Android',
+    sub: 'Zero subscriptions · wireless QR mobile sync',
     accent: '#38BDF8',
     icon: ShieldCheck,
   },
@@ -122,41 +123,44 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </span>
             <span className="text-[#2E3A54]">/</span>
             <span className="text-[#A855F7] font-semibold">
-              BUILT FOR PRODUCERS, BEATMAKERS &amp; DJS
+              100% FREE · ZERO PAYWALLS · ZERO SUBSCRIPTIONS
             </span>
           </div>
           <div className="text-[#94A3B8]">
-            WINDOWS DESKTOP + ANDROID COMPANION · ZERO SUBSCRIPTIONS
+            WINDOWS · MACOS (APPLE SILICON) · LINUX + ANDROID COMPANION
           </div>
         </div>
 
         {/* Hero Value Proposition */}
         <div className="max-w-4xl mb-8">
           <h1 className="text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-[#F1F5F9] leading-[1.06] mb-4 text-balance">
-            A Next-Gen Music Studio That{' '}
+            A 100% Free 3D Music Studio That{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#38BDF8] via-[#A855F7] to-[#F43F5E]">
               Feels Like Real Hardware.
             </span>
           </h1>
           <p className="text-base sm:text-lg text-[#94A3B8] leading-relaxed max-w-3xl mb-6">
-            Powered by a real-time 3D game engine for an ultra-smooth, tactile studio experience.
+            Five tactile 3D hardware studios with identical native parity on{' '}
+            <strong className="text-[#F1F5F9]">Windows, macOS (Apple Silicon), and Linux</strong>.
             Build heavyweight drops with <strong className="text-[#F1F5F9]">Square4</strong>,{' '}
             <strong className="text-[#F1F5F9]">FormantGrowl 2D</strong>, and{' '}
             <strong className="text-[#F1F5F9]">PhaseForge</strong>, punch in{' '}
             <strong className="text-[#F1F5F9]">PF-909</strong> drums, scratch on dual{' '}
-            <strong className="text-[#F1F5F9]">Pearl DD-1200</strong> vinyl decks, and tap into{' '}
-            <strong className="text-[#F1F5F9]">860+ studio sounds + 21 free in-app packs</strong>{' '}
-            — with zero subscriptions.
+            <strong className="text-[#F1F5F9]">Pearl DD-1200</strong> vinyl decks, and produce with{' '}
+            <strong className="text-[#F1F5F9]">
+              862 studio-ready WAVs, 16 StemKits &amp; 21 free in-app packs
+            </strong>{' '}
+            — completely free, with every synth and pack included.
           </p>
 
           {/* Showcase-Only Primary Actions */}
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
-              onClick={() => onScrollToSection('gallery')}
+              onClick={() => onScrollToSection('parity')}
               className="inline-flex items-center gap-2 px-5 py-3 rounded bg-gradient-to-r from-[#2563EB] to-[#7C3AED] hover:brightness-110 text-white font-mono font-bold text-xs uppercase tracking-wider transition-all cursor-pointer shadow-[0_0_24px_rgba(37,99,235,0.3)]"
             >
-              <span>See All {CURATED_SCREENSHOTS.length} Studio Screenshots</span>
+              <span>Compare Windows, macOS &amp; Linux Live</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
 
@@ -165,7 +169,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               onClick={() => onScrollToSection('hardware-suite')}
               className="inline-flex items-center gap-2 px-5 py-3 rounded bg-[#10141F] hover:bg-[#161C2B] text-[#F1F5F9] border border-[#1E2638] hover:border-[#A855F7]/70 font-mono font-semibold text-xs uppercase tracking-wider transition-colors cursor-pointer"
             >
-              <span>Explore 32 Built-In Synths &amp; FX</span>
+              <span>Explore {HARDWARE_UNITS_34.length} Built-In Synths &amp; FX</span>
             </button>
 
             <button
@@ -207,7 +211,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 }`}
               >
                 <Monitor className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Desktop Studio</span>
+                <span>Desktop Studio (Win · Mac · Linux)</span>
               </button>
 
               <button
@@ -282,15 +286,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 aria-label={`Open full-screen view for ${activeShot.title}`}
                 className="block w-full text-left cursor-zoom-in focus-visible:outline-2 focus-visible:outline-[#38BDF8]"
               >
-                <img
-                  src={activeShot.src}
-                  alt={activeShot.title}
-                  width={activeShot.width}
-                  height={activeShot.height}
-                  fetchPriority="high"
-                  decoding="async"
-                  className="w-full h-auto aspect-video object-contain bg-[#07090F] block"
-                />
+                <picture>
+                  {activeShot.webpSrc && (
+                    <source srcSet={activeShot.webpSrc} type="image/webp" />
+                  )}
+                  <img
+                    src={activeShot.src}
+                    alt={activeShot.title}
+                    width={activeShot.width}
+                    height={activeShot.height}
+                    fetchPriority="high"
+                    decoding="async"
+                    className="w-full h-auto aspect-video object-contain bg-[#07090F] block"
+                  />
+                </picture>
               </button>
 
               <div className="pointer-events-none absolute top-3 left-3 hidden sm:flex items-center gap-2 px-3 py-1.5 rounded bg-[#07090F]/88 backdrop-blur-md border border-[#1E2638] text-[11px] font-mono">

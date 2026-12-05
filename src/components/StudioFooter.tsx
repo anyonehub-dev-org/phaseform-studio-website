@@ -2,6 +2,7 @@
 import React from 'react';
 import { ExternalLink, Mail, ShieldCheck } from 'lucide-react';
 import { BRAND_ASSETS, CONTACT_INFO } from '../constants/assets';
+import { HARDWARE_UNITS_34 } from '../constants/catalog';
 
 export const StudioFooter: React.FC = () => {
   return (
@@ -24,9 +25,9 @@ export const StudioFooter: React.FC = () => {
               </span>
             </div>
             <p className="text-xs text-[#94A3B8] leading-relaxed font-sans">
-              PhaseForm Studio for Windows &amp; Android — tactile 3D music production, 32 built-in
-              synths &amp; mixers, 860+ studio sounds, and 21 free in-app packs with zero
-              subscriptions.
+              PhaseForm Studio for Windows, macOS (Apple Silicon), Linux &amp; Android — 100% free
+              with zero paywalls, 5 tactile 3D hardware studios, {HARDWARE_UNITS_34.length} built-in
+              synths &amp; FX, 862 studio-ready WAVs, 16 StemKits, and 21 free in-app packs.
             </p>
             <div className="text-[11px] text-[#94A3B8]">
               Built by <span className="text-[#F1F5F9]">{CONTACT_INFO.leadEngineer}</span> at{' '}
@@ -41,18 +42,23 @@ export const StudioFooter: React.FC = () => {
             </div>
             <ul className="space-y-1.5 text-[#94A3B8]">
               <li>
+                <a href="#parity" className="hover:text-[#38BDF8] transition-colors">
+                  Windows · macOS · Linux Parity
+                </a>
+              </li>
+              <li>
                 <a href="#architecture" className="hover:text-[#38BDF8] transition-colors">
-                  Speed, Sound &amp; 6 Studio Looks
+                  5 Tactile 3D Studios &amp; 6 Skins
                 </a>
               </li>
               <li>
                 <a href="#hardware-suite" className="hover:text-[#38BDF8] transition-colors">
-                  32 Built-In Synths, Drums &amp; FX
+                  {HARDWARE_UNITS_34.length} Built-In Synths, Drums &amp; FX
                 </a>
               </li>
               <li>
                 <a href="#workflows" className="hover:text-[#38BDF8] transition-colors">
-                  5-Stem Crowd Clean &amp; 21 Free Packs
+                  862 WAVs, 16 StemKits &amp; 21 Free Packs
                 </a>
               </li>
               <li>
@@ -71,11 +77,12 @@ export const StudioFooter: React.FC = () => {
           {/* Column 3: Platforms & Links */}
           <div className="space-y-2.5">
             <div className="text-xs font-semibold text-[#F1F5F9] uppercase tracking-wider">
-              Platforms
+              Platforms (v2.4 — 100% Free)
             </div>
             <ul className="space-y-2 text-[#94A3B8]">
               <li className="text-[11px]">
-                Desktop: <span className="text-[#F1F5F9]">Windows 10 / 11 (v2.4)</span>
+                Desktop:{' '}
+                <span className="text-[#F1F5F9]">Windows 10/11 · macOS (Apple Silicon) · Linux</span>
               </li>
               <li>
                 <a
@@ -133,11 +140,11 @@ export const StudioFooter: React.FC = () => {
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[#94A3B8] text-[11px]">
           <div>Copyright (c) 2024-2026 Anyone-Hub LLC. All rights reserved.</div>
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <span>Windows Desktop &amp; Android Companion</span>
+            <span>Windows · macOS · Linux · Android</span>
             <span>&middot;</span>
-            <span>32 Built-In Instruments &amp; FX</span>
+            <span>{HARDWARE_UNITS_34.length} Built-In Synths &amp; FX</span>
             <span>&middot;</span>
-            <span>Zero Subscriptions</span>
+            <span>100% Free · Zero Paywalls</span>
           </div>
         </div>
       </div>

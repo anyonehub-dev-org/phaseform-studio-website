@@ -1,597 +1,1171 @@
 <!doctype html>
 <!-- Copyright (c) 2024-2026 Anyone-Hub LLC. All rights reserved. -->
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#07090F" />
-    <title>Download PhaseForm Studio v2.4 for Windows | Anyone-Hub LLC</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      :root {
-        color-scheme: dark;
-        --obsidian: #07090F;
-        --titanium: #10141F;
-        --titanium-deep: #0B0E17;
-        --titanium-edge: #1E2638;
-        --titanium-strong: #2E3A54;
-        --text: #F1F5F9;
-        --muted: #94A3B8;
-        --sapphire: #38BDF8;
-        --violet: #A855F7;
-        --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-        --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      }
 
-      *, *::before, *::after {
-        box-sizing: border-box;
-      }
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#07090F" />
+  <title>Download PhaseForm Studio v2.4 — Free for Windows, macOS &amp; Linux | Anyone-Hub LLC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --obsidian: #07090F;
+      --titanium: #10141F;
+      --titanium-deep: #0B0E17;
+      --titanium-edge: #1E2638;
+      --titanium-strong: #2E3A54;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --cyan: #22D3EE;
+      --sapphire: #38BDF8;
+      --cobalt: #3B82F6;
+      --violet: #A855F7;
+      --emerald: #34D399;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
 
-      html, body {
-        margin: 0;
-        padding: 0;
-        min-height: 100%;
-        background-color: var(--obsidian);
-        color: var(--text);
-        font-family: var(--font-sans);
-        -webkit-font-smoothing: antialiased;
-      }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
 
-      body {
-        background-image:
-          radial-gradient(circle at 16% 0%, rgba(37, 99, 235, 0.14), transparent 44%),
-          radial-gradient(circle at 84% 12%, rgba(168, 85, 247, 0.11), transparent 42%),
-          radial-gradient(circle at 52% 95%, rgba(244, 63, 94, 0.08), transparent 45%),
-          linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
-        background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px;
-        display: flex;
-        flex-direction: column;
-      }
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--obsidian);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
 
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
+    body {
+      background-image:
+        radial-gradient(circle at 16% 0%, rgba(34, 211, 238, 0.12), transparent 44%),
+        radial-gradient(circle at 84% 12%, rgba(168, 85, 247, 0.12), transparent 42%),
+        radial-gradient(circle at 52% 95%, rgba(59, 130, 246, 0.1), transparent 45%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+      display: flex;
+      flex-direction: column;
+    }
 
-      .container {
-        width: 100%;
-        max-width: 1060px;
-        margin: 0 auto;
-        padding: 0 20px;
-      }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-      .topbar {
-        border-bottom: 1px solid var(--titanium-edge);
-        background: rgba(7, 9, 15, 0.92);
-        backdrop-filter: blur(10px);
-        position: sticky;
-        top: 0;
-        z-index: 20;
-      }
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
 
-      .topbar-inner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        min-height: 68px;
-        padding: 12px 0;
-        flex-wrap: wrap;
-      }
+    .topbar {
+      border-bottom: 1px solid var(--titanium-edge);
+      background: rgba(7, 9, 15, 0.92);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
 
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        min-width: 0;
-      }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
 
-      .brand-mark {
-        width: 44px;
-        height: 44px;
-        border-radius: 8px;
-        border: 1px solid var(--titanium-strong);
-        object-fit: cover;
-        display: block;
-        flex-shrink: 0;
-      }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
 
-      .brand-text h1 {
-        margin: 0;
-        font-size: clamp(1.05rem, 2.2vw, 1.3rem);
-        font-weight: 800;
-        letter-spacing: -0.02em;
-        line-height: 1.15;
-        color: var(--text);
-      }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      border: 1px solid var(--titanium-strong);
+      object-fit: cover;
+      display: block;
+      flex-shrink: 0;
+    }
 
-      .brand-subtitle {
-        margin: 4px 0 0;
-        font-size: 12px;
-        color: var(--muted);
-      }
+    .brand-text h1 {
+      margin: 0;
+      font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--text);
+    }
 
-      .status-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 6px 11px;
-        border-radius: 6px;
-        border: 1px solid var(--titanium-edge);
-        background: var(--titanium);
-        font-family: var(--font-mono);
-        font-size: 11px;
-        color: var(--sapphire);
-        white-space: nowrap;
-      }
+    .brand-subtitle {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
 
-      .status-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 999px;
-        background: var(--sapphire);
-        box-shadow: 0 0 8px rgba(56, 189, 248, 0.75);
-      }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--titanium-edge);
+      background: var(--titanium);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--sapphire);
+      white-space: nowrap;
+    }
 
-      main {
-        flex: 1;
-        display: flex;
-        align-items: center;
-        padding: 40px 0 52px;
-      }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--cyan);
+      box-shadow: 0 0 8px rgba(34, 211, 238, 0.75);
+    }
 
+    main {
+      flex: 1;
+      padding: 32px 0 48px;
+    }
+
+    .release-grid {
+      display: grid;
+      grid-template-columns: 1.48fr 0.92fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--titanium);
+      border: 1px solid var(--titanium-edge);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(241, 245, 249, 0.04);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 20px;
+      background: var(--titanium-deep);
+      border-bottom: 1px solid var(--titanium-edge);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .label-sapphire {
+      color: var(--sapphire);
+      font-weight: 700;
+    }
+
+    .label-violet {
+      color: var(--violet);
+      font-weight: 700;
+    }
+
+    .panel-body {
+      padding: 24px 22px;
+    }
+
+    .version-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .version-chip {
+      padding: 4px 10px;
+      border-radius: 5px;
+      font-weight: 700;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(37, 99, 235, 0.18);
+      color: var(--sapphire);
+    }
+
+    .free-chip {
+      padding: 4px 10px;
+      border-radius: 5px;
+      font-weight: 700;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--emerald);
+    }
+
+    .size-chip {
+      padding: 4px 10px;
+      border-radius: 5px;
+      font-weight: 600;
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      background: rgba(168, 85, 247, 0.14);
+      color: #D8B4FE;
+    }
+
+    .installer-title {
+      margin: 0 0 8px;
+      font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+    }
+
+    .installer-desc {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.62;
+    }
+
+    .perk-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 22px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text);
+    }
+
+    .perk-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 7px;
+      background: var(--obsidian);
+      border: 1px solid var(--titanium-edge);
+    }
+
+    .perk-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--sapphire);
+      flex-shrink: 0;
+    }
+
+    .os-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .os-card {
+      border-radius: 11px;
+      border: 1px solid var(--titanium-edge);
+      background: var(--obsidian);
+      padding: 16px;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .os-card.is-recommended {
+      border-color: rgba(56, 189, 248, 0.65);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.22), 0 10px 28px rgba(37, 99, 235, 0.14);
+    }
+
+    .os-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .os-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .os-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .os-name {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .os-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .rec-badge {
+      display: none;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--sapphire);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .os-card.is-recommended .rec-badge,
+    .qr-card.is-recommended .rec-badge {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .dl-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 9px;
+      color: #FFFFFF;
+      transition: transform 140ms ease, box-shadow 160ms ease, filter 160ms ease, border-color 160ms ease;
+    }
+
+    .dl-btn.dl-btn-win {
+      border: 1px solid rgba(34, 211, 238, 0.65);
+      background: linear-gradient(135deg, #0284C7 0%, #0EA5E9 50%, #06B6D4 100%);
+      box-shadow: 0 0 24px rgba(6, 182, 212, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .dl-btn.dl-btn-mac {
+      border: 1px solid rgba(168, 85, 247, 0.65);
+      background: linear-gradient(135deg, #6B21A8 0%, #9333EA 52%, #A855F7 100%);
+      box-shadow: 0 0 24px rgba(147, 51, 234, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .dl-btn.dl-btn-linux {
+      border: 1px solid rgba(59, 130, 246, 0.65);
+      background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 52%, #3B82F6 100%);
+      box-shadow: 0 0 24px rgba(37, 99, 235, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .dl-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    .dl-btn:focus-visible,
+    .copy-btn:focus-visible,
+    .qr-img-link:focus-visible {
+      outline: 2px solid var(--sapphire);
+      outline-offset: 2px;
+    }
+
+    .dl-copy {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .dl-overline {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: rgba(241, 245, 249, 0.9);
+    }
+
+    .dl-label {
+      font-family: var(--font-mono);
+      font-size: clamp(0.84rem, 1.6vw, 0.96rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+      word-break: break-word;
+    }
+
+    .dl-arrow {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      background: rgba(7, 9, 15, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .launch-tip {
+      margin: 11px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .launch-tip strong {
+      color: var(--text);
+    }
+
+    .cmd-box {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--titanium-edge);
+      background: var(--titanium-deep);
+    }
+
+    .cmd-box code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #E2E8F0;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .sha-row {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--titanium-edge);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sha-text {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #64748B;
+      min-width: 0;
+      word-break: break-all;
+      flex: 1;
+    }
+
+    .sha-text code {
+      color: #94A3B8;
+      user-select: all;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--titanium-strong);
+      background: var(--titanium);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--sapphire);
+      color: var(--sapphire);
+    }
+
+    .copy-btn.is-copied {
+      border-color: var(--emerald);
+      color: var(--emerald);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .help-row {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--titanium-edge);
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .help-row a {
+      color: var(--sapphire);
+      font-weight: 600;
+    }
+
+    .help-row a:hover {
+      text-decoration: underline;
+    }
+
+    /* 3-OS Direct Download QR Panel */
+    .qr-panel-body {
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .qr-intro {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .qr-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .qr-card {
+      border-radius: 10px;
+      border: 1px solid var(--titanium-edge);
+      background: var(--obsidian);
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 118px 1fr;
+      gap: 14px;
+      align-items: center;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .qr-card.qr-win {
+      border-color: rgba(34, 211, 238, 0.32);
+    }
+
+    .qr-card.qr-mac {
+      border-color: rgba(168, 85, 247, 0.34);
+    }
+
+    .qr-card.qr-linux {
+      border-color: rgba(59, 130, 246, 0.36);
+    }
+
+    .qr-card.is-recommended {
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25), 0 8px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    .qr-img-link {
+      display: block;
+      border-radius: 9px;
+      background: #090B10;
+      padding: 6px;
+      border: 1px solid var(--titanium-strong);
+      transition: transform 140ms ease, border-color 140ms ease;
+    }
+
+    .qr-img-link:hover {
+      transform: scale(1.03);
+      border-color: var(--sapphire);
+    }
+
+    .qr-img-link img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 5px;
+    }
+
+    .qr-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .qr-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qr-os-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .qr-title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .qr-file {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .qr-hint {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      color: #64748B;
+      line-height: 1.4;
+    }
+
+    .android-callout {
+      width: 100%;
+      padding: 14px;
+      border-radius: 9px;
+      border: 1px solid var(--titanium-edge);
+      background: var(--obsidian);
+      text-align: left;
+    }
+
+    .android-overline {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--violet);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .android-desc {
+      margin: 0 0 10px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .android-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: #D8B4FE;
+    }
+
+    .android-link:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      border-top: 1px solid var(--titanium-edge);
+      background: var(--obsidian);
+      padding: 22px 0 28px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: var(--sapphire);
+      text-decoration: underline;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    @media (max-width: 1020px) {
       .release-grid {
-        display: grid;
-        grid-template-columns: 1.45fr 0.9fr;
-        gap: 20px;
+        grid-template-columns: 1fr;
       }
 
-      .panel {
-        background: var(--titanium);
-        border: 1px solid var(--titanium-edge);
-        border-radius: 12px;
-        overflow: hidden;
-        box-shadow: inset 0 1px 0 rgba(241, 245, 249, 0.04);
+      .qr-stack {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
 
-      .panel-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 13px 20px;
-        background: var(--titanium-deep);
-        border-bottom: 1px solid var(--titanium-edge);
-        font-family: var(--font-mono);
-        font-size: 11px;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-
-      .label-sapphire {
-        color: var(--sapphire);
-        font-weight: 700;
-      }
-
-      .label-violet {
-        color: var(--violet);
-        font-weight: 700;
-      }
-
-      .panel-body {
-        padding: 26px 24px;
-      }
-
-      .version-row {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 8px;
-        margin-bottom: 14px;
-        font-family: var(--font-mono);
-        font-size: 11px;
-      }
-
-      .version-chip {
-        padding: 4px 10px;
-        border-radius: 5px;
-        font-weight: 700;
-        border: 1px solid rgba(56, 189, 248, 0.4);
-        background: rgba(37, 99, 235, 0.18);
-        color: var(--sapphire);
-      }
-
-      .size-chip {
-        padding: 4px 10px;
-        border-radius: 5px;
-        font-weight: 600;
-        border: 1px solid rgba(168, 85, 247, 0.35);
-        background: rgba(168, 85, 247, 0.14);
-        color: #D8B4FE;
-      }
-
-      .installer-title {
-        margin: 0 0 10px;
-        font-size: clamp(1.35rem, 2.7vw, 1.85rem);
-        font-weight: 800;
-        letter-spacing: -0.025em;
-        line-height: 1.18;
-      }
-
-      .installer-desc {
-        margin: 0 0 20px;
-        color: var(--muted);
-        font-size: 14.5px;
-        line-height: 1.65;
-      }
-
-      .perk-list {
-        list-style: none;
-        padding: 0;
-        margin: 0 0 24px;
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-        font-size: 13px;
-        color: var(--text);
-      }
-
-      .perk-list li {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 8px 11px;
-        border-radius: 7px;
-        background: var(--obsidian);
-        border: 1px solid var(--titanium-edge);
-      }
-
-      .perk-dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 999px;
-        background: var(--sapphire);
-        flex-shrink: 0;
-      }
-
-      .primary-dl-btn {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        width: 100%;
-        padding: 16px 20px;
-        border-radius: 10px;
-        border: 1px solid rgba(56, 189, 248, 0.7);
-        background: linear-gradient(135deg, #2563EB 0%, #3B82F6 48%, #7C3AED 100%);
-        color: #FFFFFF;
-        transition: transform 140ms ease, box-shadow 160ms ease, filter 160ms ease;
-        box-shadow: 0 0 30px rgba(37, 99, 235, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-      }
-
-      .primary-dl-btn:hover {
-        transform: translateY(-1px);
-        filter: brightness(1.07);
-        box-shadow: 0 6px 36px rgba(124, 58, 237, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.32);
-      }
-
-      .primary-dl-btn:focus-visible {
-        outline: 2px solid var(--sapphire);
-        outline-offset: 3px;
-      }
-
-      .primary-dl-left {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        min-width: 0;
-      }
-
-      .primary-dl-emblem {
-        width: 44px;
-        height: 44px;
-        border-radius: 8px;
-        border: 1px solid rgba(255, 255, 255, 0.28);
-        object-fit: cover;
-        flex-shrink: 0;
-        display: block;
-      }
-
-      .primary-dl-copy {
-        display: flex;
-        flex-direction: column;
-        min-width: 0;
-      }
-
-      .primary-dl-overline {
-        font-family: var(--font-mono);
-        font-size: 10.5px;
-        font-weight: 700;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: rgba(241, 245, 249, 0.88);
-      }
-
-      .primary-dl-label {
-        font-family: var(--font-mono);
-        font-size: clamp(0.9rem, 1.8vw, 1.04rem);
-        font-weight: 800;
-        letter-spacing: -0.01em;
-        color: #FFFFFF;
-        word-break: break-word;
-      }
-
-      .primary-dl-arrow {
-        flex-shrink: 0;
-        width: 36px;
-        height: 36px;
-        border-radius: 8px;
-        background: rgba(7, 9, 15, 0.24);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .help-row {
-        margin-top: 16px;
-        font-size: 12.5px;
-        color: var(--muted);
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-      }
-
-      .help-row a {
-        color: var(--sapphire);
-        font-weight: 600;
-      }
-
-      .help-row a:hover {
-        text-decoration: underline;
-      }
-
-      .checksum-note {
-        margin-top: 18px;
-        padding-top: 14px;
-        border-top: 1px solid var(--titanium-edge);
-        font-family: var(--font-mono);
-        font-size: 10px;
-        line-height: 1.55;
-        color: #64748B;
-        word-break: break-all;
-      }
-
-      .checksum-note code {
-        color: #94A3B8;
-        user-select: all;
-      }
-
-      .qr-body {
-        padding: 24px 22px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
+      .qr-card {
+        grid-template-columns: 1fr;
         text-align: center;
-        height: calc(100% - 42px);
+        justify-items: center;
       }
 
-      .qr-frame {
-        background: #F3F6FA;
-        padding: 14px;
-        border-radius: 12px;
-        border: 1px solid rgba(255, 255, 255, 0.85);
-        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-        max-width: 244px;
+      .qr-img-link {
+        max-width: 190px;
         width: 100%;
-        margin-bottom: 16px;
       }
 
-      .qr-frame img {
-        display: block;
-        width: 100%;
-        height: auto;
-        border-radius: 6px;
+      .qr-badge-row {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .perk-list {
+        grid-template-columns: 1fr;
       }
 
-      .qr-caption {
-        margin: 0 0 8px;
-        font-size: 13.5px;
-        font-weight: 600;
-        color: var(--text);
-        line-height: 1.45;
-        max-width: 270px;
+      .qr-stack {
+        grid-template-columns: 1fr;
       }
 
-      .qr-subcaption {
-        margin: 0;
-        font-size: 12px;
-        color: var(--muted);
+      .qr-card {
+        grid-template-columns: 120px 1fr;
+        text-align: left;
+        justify-items: start;
       }
 
-      footer {
-        border-top: 1px solid var(--titanium-edge);
-        background: var(--obsidian);
-        padding: 22px 0 28px;
-        font-family: var(--font-mono);
-        font-size: 11px;
-        color: var(--muted);
+      .qr-badge-row {
+        justify-content: flex-start;
       }
+    }
+  </style>
+</head>
 
-      .footer-inner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 14px;
-        flex-wrap: wrap;
-      }
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <img src="/dl-assets/phaseform-studio-logo.jpg" alt="PhaseForm Studio logo" width="1024" height="1024"
+          class="brand-mark" />
+        <div class="brand-text">
+          <h1>PhaseForm Studio v2.4 &mdash; 3-OS Free Download Hub</h1>
+          <p class="brand-subtitle">
+            100% Free for Windows, macOS (Apple Silicon) &amp; Linux &middot; Zero Paywalls &middot; Zero Subscriptions
+          </p>
+        </div>
+      </div>
+      <div class="status-pill" aria-label="Direct release portal">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>dl.phaseform-studio.xyz</span>
+      </div>
+    </div>
+  </header>
 
-      .footer-links {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        flex-wrap: wrap;
-      }
+  <main>
+    <div class="container">
+      <section class="release-grid" aria-label="Windows, macOS, and Linux direct installers and QR codes">
+        <!-- Primary 3-OS Installer Hub -->
+        <div class="panel">
+          <div class="panel-header">
+            <span class="label-sapphire">ALL-IN-ONE DESKTOP INSTALLERS</span>
+            <span style="color: var(--muted);">WINDOWS · MACOS · LINUX</span>
+          </div>
+          <div class="panel-body">
+            <div class="version-row">
+              <span class="version-chip">v2.4.0 Stable</span>
+              <span class="free-chip">100% Free · Zero Paywalls</span>
+              <span class="size-chip">Identical 3-OS Parity</span>
+            </div>
 
-      .footer-links a:hover {
-        color: var(--sapphire);
-        text-decoration: underline;
-      }
-
-      @media (max-width: 860px) {
-        .release-grid {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      @media (max-width: 600px) {
-        .perk-list {
-          grid-template-columns: 1fr;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <header class="topbar">
-      <div class="container topbar-inner">
-        <div class="brand">
-          <img
-            src="/dl-assets/phaseform-studio-logo.jpg"
-            alt="PhaseForm Studio logo"
-            width="1024"
-            height="1024"
-            class="brand-mark"
-          />
-          <div class="brand-text">
-            <h1>PhaseForm Studio v2.4 &mdash; Direct Download</h1>
-            <p class="brand-subtitle">
-              All-in-One Windows Music Production Studio &middot; Zero Subscriptions
+            <h2 class="installer-title">
+              Download PhaseForm Studio v2.4 &mdash; Complete Studio for Windows, macOS &amp; Linux
+            </h2>
+            <p class="installer-desc">
+              Every download installs the entire full-featured studio completely free: all 5 tactile
+              3D hardware studios, 34 built-in synths, drums, decks, and mixing racks, 862 studio-ready
+              WAVs, 16 StemKits, 5-stem vocal &amp; crowd splitting, and 21 free in-app expansion packs.
             </p>
-          </div>
-        </div>
-        <div class="status-pill" aria-label="Direct release link">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>dl.phaseform-studio.xyz</span>
-        </div>
-      </div>
-    </header>
 
-    <main>
-      <div class="container">
-        <section class="release-grid" aria-label="Windows installer download and mobile QR handoff">
-          <!-- Primary Installer Card -->
-          <div class="panel">
-            <div class="panel-header">
-              <span class="label-sapphire">WINDOWS INSTALLER</span>
-              <span style="color: var(--muted);">WINDOWS 10 / 11 (64-BIT)</span>
-            </div>
-            <div class="panel-body">
-              <div class="version-row">
-                <span class="version-chip">v2.4 Ready</span>
-                <span class="size-chip">3.54 GB All-in-One Setup</span>
-              </div>
+            <ul class="perk-list">
+              <li><span class="perk-dot" aria-hidden="true"></span>100% Free · Zero Paywalls or Subscriptions</li>
+              <li><span class="perk-dot" aria-hidden="true"></span>862 Studio WAVs · 16 StemKits · 21 Free Packs</li>
+              <li><span class="perk-dot" aria-hidden="true"></span>5 Tactile 3D Studios · 34 Built-In Units</li>
+              <li><span class="perk-dot" aria-hidden="true"></span>Modern CLAP + Crash-Proof VST3 Hosting</li>
+            </ul>
 
-              <h2 class="installer-title">
-                PhaseForm Studio v2.4 for Windows &mdash; Complete All-in-One Installer (3.54 GB)
-              </h2>
-              <p class="installer-desc">
-                One clean setup file installs the entire studio: all 32 built-in synths, drums,
-                turntables, and mixing racks, 860+ studio-ready sounds, 5-stem vocal &amp; crowd
-                splitting, and instant access to 21 free in-app expansion &amp; sample packs.
-              </p>
+            <div id="os-stack" class="os-stack">
+              <!-- WINDOWS 64-BIT -->
+              <article class="os-card" data-os="windows">
+                <div class="os-card-head">
+                  <div class="os-title-wrap">
+                    <span class="os-dot" style="background: #22D3EE;" aria-hidden="true"></span>
+                    <h3 class="os-name">Windows (64-Bit)</h3>
+                    <span class="rec-badge">Recommended for your device</span>
+                  </div>
+                  <span class="os-meta">Windows 10 / 11 &middot; 3.54 GB</span>
+                </div>
 
-              <ul class="perk-list">
-                <li><span class="perk-dot" aria-hidden="true"></span>32 Built-In Synths, Drums &amp; FX</li>
-                <li><span class="perk-dot" aria-hidden="true"></span>860+ Sounds + 21 Free Cloud Packs</li>
-                <li><span class="perk-dot" aria-hidden="true"></span>Crash-Proof VST3 &amp; CLAP Hosting</li>
-                <li><span class="perk-dot" aria-hidden="true"></span>Zero Subscriptions or Lock-In</li>
-              </ul>
-
-              <a
-                href="https://drive.usercontent.google.com/download?id=1upm8hyRSLrC3y8dPs0NhhffuGhZ2tfcX&export=download&confirm=t"
-                class="primary-dl-btn"
-              >
-                <span class="primary-dl-left">
-                  <img
-                    src="/dl-assets/phaseform-studio-logo.jpg"
-                    alt=""
-                    width="1024"
-                    height="1024"
-                    class="primary-dl-emblem"
-                  />
-                  <span class="primary-dl-copy">
-                    <span class="primary-dl-overline">Windows 10 / 11 &middot; 3.54 GB Direct Download</span>
-                    <span class="primary-dl-label">Download PhaseFormStudio_Setup.exe</span>
+                <a href="https://drive.usercontent.google.com/download?id=1upm8hyRSLrC3y8dPs0NhhffuGhZ2tfcX&export=download&confirm=t"
+                  class="dl-btn dl-btn-win">
+                  <span class="dl-copy">
+                    <span class="dl-overline">Windows 10 / 11 &middot; 3.54 GB Direct Download</span>
+                    <span class="dl-label">Download PhaseFormStudio_Setup.exe</span>
                   </span>
-                </span>
-                <span class="primary-dl-arrow" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 3v12" />
-                    <path d="m7 10 5 5 5-5" />
-                    <path d="M5 21h14" />
-                  </svg>
-                </span>
-              </a>
+                  <span class="dl-arrow" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3v12" />
+                      <path d="m7 10 5 5 5-5" />
+                      <path d="M5 21h14" />
+                    </svg>
+                  </span>
+                </a>
 
-              <div class="help-row">
-                <span>Need help getting set up?</span>
-                <a href="mailto:tomslinkard@anyonehub.tech">Email Tom directly &rarr;</a>
-              </div>
+                <p class="launch-tip">
+                  <strong>1-Step Launch:</strong> Double-click <strong>PhaseFormStudio_Setup.exe</strong>
+                  and follow the quick setup wizard &mdash; everything installs in one step.
+                </p>
 
-              <div class="checksum-note">
-                Optional file verification (SHA-256):
-                <code>80279cfa604fc7c99428799aaeea1b23b342fe7cd1403ab514a9a7486fb45c7d</code>
-              </div>
+                <div class="sha-row">
+                  <div class="sha-text">
+                    SHA-256: <code>0959d28e755e29ee522704f4b2a5616e117ae60198e83e0de9bd31e9f09630bf</code>
+                  </div>
+                  <button type="button" class="copy-btn"
+                    data-copy="0959d28e755e29ee522704f4b2a5616e117ae60198e83e0de9bd31e9f09630bf"
+                    data-label="Copy SHA-256">
+                    Copy SHA-256
+                  </button>
+                </div>
+              </article>
+
+              <!-- MACOS APPLE SILICON -->
+              <article class="os-card" data-os="macos">
+                <div class="os-card-head">
+                  <div class="os-title-wrap">
+                    <span class="os-dot" style="background: #A855F7;" aria-hidden="true"></span>
+                    <h3 class="os-name">macOS (Apple Silicon M1&ndash;M4)</h3>
+                    <span class="rec-badge">Recommended for your device</span>
+                  </div>
+                  <span class="os-meta">Apple Silicon &middot; CoreAudio &middot; 5.82 GB</span>
+                </div>
+
+                <a href="https://drive.usercontent.google.com/download?id=1Z4JCyYtTSiWvho9qgxgLlWQl2RGcMvaP&export=download&confirm=t"
+                  class="dl-btn dl-btn-mac">
+                  <span class="dl-copy">
+                    <span class="dl-overline">macOS Apple Silicon &middot; 5.82 GB Direct Download</span>
+                    <span class="dl-label">Download PhaseFormStudio-2.4.0-macos-arm64.dmg</span>
+                  </span>
+                  <span class="dl-arrow" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3v12" />
+                      <path d="m7 10 5 5 5-5" />
+                      <path d="M5 21h14" />
+                    </svg>
+                  </span>
+                </a>
+
+                <p class="launch-tip">
+                  <strong>1-Step Launch:</strong> Open the <strong>.dmg</strong>, drag
+                  <strong>PhaseForm Studio</strong> into <strong>Applications</strong>, then
+                  right-click &rarr; <strong>Open</strong> on first launch.
+                </p>
+
+                <div class="sha-row">
+                  <div class="sha-text">
+                    SHA-256: <code>b8430c7d960f2a53f5027499b998a9098aa109329e4bf62f9ee01b1eed833d31</code>
+                  </div>
+                  <button type="button" class="copy-btn"
+                    data-copy="b8430c7d960f2a53f5027499b998a9098aa109329e4bf62f9ee01b1eed833d31"
+                    data-label="Copy SHA-256">
+                    Copy SHA-256
+                  </button>
+                </div>
+              </article>
+
+              <!-- LINUX 64-BIT -->
+              <article class="os-card" data-os="linux">
+                <div class="os-card-head">
+                  <div class="os-title-wrap">
+                    <span class="os-dot" style="background: #3B82F6;" aria-hidden="true"></span>
+                    <h3 class="os-name">Linux (64-Bit Universal Installer)</h3>
+                    <span class="rec-badge">Recommended for your device</span>
+                  </div>
+                  <span class="os-meta">PipeWire / JACK / ALSA &middot; 5.83 GB</span>
+                </div>
+
+                <a href="https://drive.usercontent.google.com/download?id=1Ze5UgZlEffEBHXlATWGtaLjVrv0RN65Q&export=download&confirm=t"
+                  class="dl-btn dl-btn-linux">
+                  <span class="dl-copy">
+                    <span class="dl-overline">Linux 64-Bit Universal &middot; 5.83 GB Direct Download</span>
+                    <span class="dl-label">Download PhaseFormStudio-2.4.0-linux-x86_64.run</span>
+                  </span>
+                  <span class="dl-arrow" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3v12" />
+                      <path d="m7 10 5 5 5-5" />
+                      <path d="M5 21h14" />
+                    </svg>
+                  </span>
+                </a>
+
+                <p class="launch-tip">
+                  <strong>1-Step Launch:</strong> Open a terminal in your Downloads folder and run:
+                </p>
+                <div class="cmd-box">
+                  <code>chmod +x PhaseFormStudio-2.4.0-linux-x86_64.run &amp;&amp; ./PhaseFormStudio-2.4.0-linux-x86_64.run</code>
+                  <button type="button" class="copy-btn"
+                    data-copy="chmod +x PhaseFormStudio-2.4.0-linux-x86_64.run && ./PhaseFormStudio-2.4.0-linux-x86_64.run"
+                    data-label="Copy Cmd">
+                    Copy Cmd
+                  </button>
+                </div>
+
+                <div class="sha-row">
+                  <div class="sha-text">
+                    SHA-256: <code>71132b3f980d563b09a3ad2e864ab92112a6fd7ebcaab0e91bd85de6806ae3b9</code>
+                  </div>
+                  <button type="button" class="copy-btn"
+                    data-copy="71132b3f980d563b09a3ad2e864ab92112a6fd7ebcaab0e91bd85de6806ae3b9"
+                    data-label="Copy SHA-256">
+                    Copy SHA-256
+                  </button>
+                </div>
+              </article>
+            </div>
+
+            <div id="copy-live-region" class="sr-only" aria-live="polite"></div>
+
+            <div class="help-row">
+              <span>Need help getting set up on Windows, macOS, or Linux?</span>
+              <a href="mailto:tomslinkard@anyonehub.tech">Email Tom directly &rarr;</a>
             </div>
           </div>
-
-          <!-- QR Code Card -->
-          <div class="panel">
-            <div class="panel-header">
-              <span class="label-violet">MOBILE QR HANDOFF</span>
-              <span style="color: var(--muted);">OPEN OR SHARE</span>
-            </div>
-            <div class="qr-body">
-              <div class="qr-frame">
-                <img
-                  src="/dl-assets/phaseform-qr.png"
-                  alt="PhaseForm Studio direct download QR code"
-                  width="1000"
-                  height="1116"
-                  fetchpriority="high"
-                  decoding="async"
-                />
-              </div>
-              <p class="qr-caption">
-                Scan with your phone camera to save or share this direct download page
-              </p>
-              <p class="qr-subcaption">
-                On Windows right now? Click the big download button to start immediately.
-              </p>
-            </div>
-          </div>
-        </section>
-      </div>
-    </main>
-
-    <footer>
-      <div class="container footer-inner">
-        <div>Copyright (c) 2024-2026 Anyone-Hub LLC. All rights reserved.</div>
-        <div class="footer-links">
-          <a href="https://phaseform-studio.xyz">phaseform-studio.xyz</a>
-          <span>&middot;</span>
-          <a href="mailto:tomslinkard@anyonehub.tech">tomslinkard@anyonehub.tech</a>
         </div>
+
+        <!-- 3-OS Direct Download QR Codes Panel -->
+        <div class="panel">
+          <div class="panel-header">
+            <span class="label-violet">DIRECT DOWNLOAD QR CODES</span>
+            <span style="color: var(--muted);">SCAN TO SHARE OR GRAB</span>
+          </div>
+          <div class="qr-panel-body">
+            <p class="qr-intro">
+              Scan any QR code with your phone camera to share or open that exact installer link
+              (or click a QR card to download directly):
+            </p>
+
+            <div id="qr-stack" class="qr-stack">
+              <!-- Windows QR (Cyan) -->
+              <article class="qr-card qr-win" data-qr-os="windows">
+                <a href="https://drive.usercontent.google.com/download?id=1upm8hyRSLrC3y8dPs0NhhffuGhZ2tfcX&export=download&confirm=t"
+                  class="qr-img-link" aria-label="Direct Windows installer download via QR code">
+                  <img src="/dl-assets/phaseform-qr.png"
+                    alt="Windows PhaseFormStudio_Setup.exe direct download QR code (cyan)" width="1000" height="1116"
+                    fetchpriority="high" decoding="async" />
+                </a>
+                <div class="qr-info">
+                  <div class="qr-badge-row">
+                    <span class="qr-os-tag" style="color: #22D3EE;">WINDOWS · CYAN QR</span>
+                    <span class="rec-badge">Your OS</span>
+                  </div>
+                  <h3 class="qr-title">Windows 10 / 11 (64-Bit)</h3>
+                  <p class="qr-file">PhaseFormStudio_Setup.exe &middot; 3.54 GB</p>
+                  <p class="qr-hint">Scan or click for the Windows installer.</p>
+                </div>
+              </article>
+
+              <!-- macOS QR (Purple) -->
+              <article class="qr-card qr-mac" data-qr-os="macos">
+                <a href="https://drive.usercontent.google.com/download?id=1Z4JCyYtTSiWvho9qgxgLlWQl2RGcMvaP&export=download&confirm=t"
+                  class="qr-img-link" aria-label="Direct macOS Apple Silicon installer download via QR code">
+                  <img src="/dl-assets/phaseform-qr-macos.jpg"
+                    alt="macOS PhaseFormStudio-2.4.0-macos-arm64.dmg direct download QR code (purple)" width="917"
+                    height="1024" decoding="async" />
+                </a>
+                <div class="qr-info">
+                  <div class="qr-badge-row">
+                    <span class="qr-os-tag" style="color: #C084FC;">MACOS · PURPLE QR</span>
+                    <span class="rec-badge">Your OS</span>
+                  </div>
+                  <h3 class="qr-title">macOS Apple Silicon (M1&ndash;M4)</h3>
+                  <p class="qr-file">PhaseFormStudio-2.4.0-macos-arm64.dmg &middot; 5.82 GB</p>
+                  <p class="qr-hint">Scan or click for the macOS .dmg installer.</p>
+                </div>
+              </article>
+
+              <!-- Linux QR (Blue) -->
+              <article class="qr-card qr-linux" data-qr-os="linux">
+                <a href="https://drive.usercontent.google.com/download?id=1Ze5UgZlEffEBHXlATWGtaLjVrv0RN65Q&export=download&confirm=t"
+                  class="qr-img-link" aria-label="Direct Linux 64-bit installer download via QR code">
+                  <img src="/dl-assets/phaseform-qr-linux.jpg"
+                    alt="Linux PhaseFormStudio-2.4.0-linux-x86_64.run direct download QR code (blue)" width="917"
+                    height="1024" decoding="async" />
+                </a>
+                <div class="qr-info">
+                  <div class="qr-badge-row">
+                    <span class="qr-os-tag" style="color: #60A5FA;">LINUX · BLUE QR</span>
+                    <span class="rec-badge">Your OS</span>
+                  </div>
+                  <h3 class="qr-title">Linux 64-Bit Universal</h3>
+                  <p class="qr-file">PhaseFormStudio-2.4.0-linux-x86_64.run &middot; 5.83 GB</p>
+                  <p class="qr-hint">Scan or click for the Linux .run installer.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="android-callout">
+              <div class="android-overline">Free Android Companion</div>
+              <p class="android-desc">
+                Pair your Android phone or tablet to Windows, macOS, or Linux wirelessly via QR
+                code &mdash; or jam offline with 89 built-in WAVs + 9 free mobile packs.
+              </p>
+              <a href="https://play.google.com/store/apps/details?id=com.anyonehub.phaseformstudio" target="_blank"
+                rel="noopener noreferrer" class="android-link">
+                <span>Get PhaseForm MIDI on Google Play</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>Copyright (c) 2024-2026 Anyone-Hub LLC. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://phaseform-studio.xyz">phaseform-studio.xyz</a>
+        <span>&middot;</span>
+        <a href="mailto:tomslinkard@anyonehub.tech">tomslinkard@anyonehub.tech</a>
       </div>
-    </footer>
-  </body>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // 1. Auto-detect visitor OS and highlight + promote matching download & QR cards
+      var platformStr = (
+        (navigator.userAgentData && navigator.userAgentData.platform) ||
+        navigator.platform ||
+        navigator.userAgent ||
+        ''
+      ).toLowerCase();
+
+      var detected = 'windows';
+      if (platformStr.indexOf('mac') !== -1) {
+        detected = 'macos';
+      } else if (platformStr.indexOf('linux') !== -1 && platformStr.indexOf('android') === -1) {
+        detected = 'linux';
+      }
+
+      var stack = document.getElementById('os-stack');
+      if (stack) {
+        var card = stack.querySelector('[data-os="' + detected + '"]');
+        if (card) {
+          card.classList.add('is-recommended');
+          if (stack.firstElementChild !== card) {
+            stack.insertBefore(card, stack.firstElementChild);
+          }
+        }
+      }
+
+      var qrStack = document.getElementById('qr-stack');
+      if (qrStack) {
+        var qrCard = qrStack.querySelector('[data-qr-os="' + detected + '"]');
+        if (qrCard) {
+          qrCard.classList.add('is-recommended');
+          if (qrStack.firstElementChild !== qrCard) {
+            qrStack.insertBefore(qrCard, qrStack.firstElementChild);
+          }
+        }
+      }
+
+      // 2. 1-click Copy helpers for SHA-256 checksums and Linux launch command
+      var liveRegion = document.getElementById('copy-live-region');
+      var buttons = document.querySelectorAll('.copy-btn[data-copy]');
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } catch (e) { }
+        document.body.removeChild(ta);
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var value = btn.getAttribute('data-copy') || '';
+          var defaultLabel = btn.getAttribute('data-label') || 'Copy';
+
+          var onSuccess = function () {
+            btn.classList.add('is-copied');
+            btn.textContent = 'Copied!';
+            if (liveRegion) {
+              liveRegion.textContent = defaultLabel + ' copied to clipboard.';
+            }
+            window.setTimeout(function () {
+              btn.classList.remove('is-copied');
+              btn.textContent = defaultLabel;
+            }, 2000);
+          };
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(value).then(onSuccess, function () {
+              fallbackCopy(value);
+              onSuccess();
+            });
+          } else {
+            fallbackCopy(value);
+            onSuccess();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+
 </html>

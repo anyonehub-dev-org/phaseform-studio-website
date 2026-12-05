@@ -9,6 +9,7 @@ interface StudioHeaderProps {
 }
 
 const NAV_ITEMS = [
+  { id: 'parity', label: 'Win · Mac · Linux' },
   { id: 'architecture', label: 'Why PhaseForm' },
   { id: 'hardware-suite', label: 'Synths & Gear' },
   { id: 'workflows', label: 'Workflows' },
@@ -52,7 +53,7 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
               PHASEFORM STUDIO
             </span>
             <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#94A3B8] mt-0.5">
-              WINDOWS DAW · ANDROID COMPANION
+              WINDOWS · MACOS · LINUX · ANDROID
             </span>
           </div>
         </a>
@@ -60,7 +61,7 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
         {/* Desktop Single-Row Navigation */}
         <nav
           aria-label="Primary sections"
-          className="hidden lg:flex items-center gap-6 text-[11px] font-mono uppercase tracking-wider text-[#94A3B8]"
+          className="hidden lg:flex items-center gap-5 text-[11px] font-mono uppercase tracking-wider text-[#94A3B8]"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
@@ -88,7 +89,7 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
         <div className="flex items-center gap-3 shrink-0">
           <div className="hidden xl:flex items-center gap-2 text-[11px] font-mono text-[#94A3B8] border-r border-[#1E2638] pr-3.5">
             <Music2 className="w-3.5 h-3.5 text-[#A855F7]" aria-hidden="true" />
-            <span>ZERO SUBSCRIPTIONS · 21 FREE PACKS</span>
+            <span>100% FREE · ZERO PAYWALLS</span>
           </div>
 
           <a

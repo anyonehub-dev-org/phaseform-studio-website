@@ -32,12 +32,12 @@ export const CoreEngineArchitecture: React.FC<CoreEngineArchitectureProps> = ({
             SPEED, SOUND &amp; CREATIVE FLOW
           </div>
           <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#F1F5F9] mb-3">
-            Built to Keep You in the Zone — Never Fighting Your Software
+            Built to Keep You in the Zone — 100% Free on Windows, macOS &amp; Linux
           </h2>
           <p className="text-sm sm:text-base text-[#94A3B8] leading-relaxed">
-            No buried menus, no tangled floating windows, and no sudden session crashes. PhaseForm
-            Studio keeps everything fast, tactile, and right under your fingertips from your first
-            drum loop to your final club master.
+            No buried menus, no tangled floating windows, no paywalls, and no sudden session
+            crashes. PhaseForm Studio keeps everything fast, tactile, and right under your
+            fingertips from your first drum loop to your final club master.
           </p>
         </div>
 
@@ -91,7 +91,7 @@ export const CoreEngineArchitecture: React.FC<CoreEngineArchitectureProps> = ({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#1E2638] mb-5">
               <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#A855F7] font-semibold">
                 <Palette className="w-4 h-4" aria-hidden="true" />
-                <span>6 Customizable Studio Looks</span>
+                <span>6 Built-In Studio Skins + Custom Themes</span>
               </div>
               <button
                 type="button"
@@ -126,14 +126,15 @@ export const CoreEngineArchitecture: React.FC<CoreEngineArchitectureProps> = ({
             <div>
               <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#38BDF8] font-semibold mb-2">
                 <Headphones className="w-4 h-4" aria-hidden="true" />
-                <span>PLUG IN &amp; PRODUCE IMMEDIATELY</span>
+                <span>PLUG IN &amp; PRODUCE ON ANY OS</span>
               </div>
               <h3 className="text-lg font-bold text-[#F1F5F9] mb-2">
-                Works With Your Existing Gear &amp; Plugins
+                Works With Your Interfaces, CLAP &amp; VST3 Plugins
               </h3>
               <p className="text-xs sm:text-sm text-[#94A3B8] leading-relaxed mb-4">
-                Bring your favorite VST3 and CLAP plugins, MIDI keyboards, audio interfaces, and
-                sample folders straight into PhaseForm Studio.
+                Bring your favorite modern CLAP instruments, VST3 effects, MIDI keyboards, audio
+                interfaces, and sample folders straight into PhaseForm Studio on Windows, macOS, or
+                Linux.
               </p>
 
               <ul className="space-y-2.5 text-xs sm:text-sm text-[#F1F5F9]">
@@ -152,11 +153,11 @@ export const CoreEngineArchitecture: React.FC<CoreEngineArchitectureProps> = ({
             <div className="pt-4 mt-5 border-t border-[#1E2638] flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
               <span className="inline-flex items-center gap-1.5 text-[#F43F5E]">
                 <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Crash-Protected Plugin Hosting</span>
+                <span>Modern CLAP + Crash-Protected VST3</span>
               </span>
               <span className="inline-flex items-center gap-1.5 text-[#38BDF8]">
                 <Zap className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Zero Subscriptions</span>
+                <span>100% Free · Zero Paywalls</span>
               </span>
             </div>
           </div>

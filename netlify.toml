@@ -10,6 +10,28 @@
   status = 302
 
 [[redirects]]
+  from = "/phaseform-macos/PhaseFormStudio-2.4.0-macos-arm64.dmg"
+  to = "https://drive.usercontent.google.com/download?id=1Z4JCyYtTSiWvho9qgxgLlWQl2RGcMvaP&export=download&confirm=t"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/phaseform-macos/*"
+  to = "https://anyonehubtech.tailaf5a67.ts.net/phaseform-macos/:splat"
+  status = 302
+
+[[redirects]]
+  from = "/phaseform-linux/PhaseFormStudio-2.4.0-linux-x86_64.run"
+  to = "https://drive.usercontent.google.com/download?id=1Ze5UgZlEffEBHXlATWGtaLjVrv0RN65Q&export=download&confirm=t"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/phaseform-linux/*"
+  to = "https://anyonehubtech.tailaf5a67.ts.net/phaseform-linux/:splat"
+  status = 302
+
+[[redirects]]
   from = "https://dl.phaseform-studio.xyz/"
   to = "/get/index.html"
   status = 200

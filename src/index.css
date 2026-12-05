@@ -10,7 +10,7 @@
   --color-titanium-elevated: #161C2B;
   --color-hairline: #1E2638;
   --color-hairline-strong: #2E3A54;
-  --color-telemetry: #94A3B8;
+  --color-muted: #94A3B8;
   --color-alabaster: #F1F5F9;
   --color-jewel-sapphire: #38BDF8;
   --color-jewel-cobalt: #2563EB;
@@ -37,7 +37,7 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Precision forged-obsidian & machined-titanium hairline grid */
+/* Subtle studio hairline grid */
 .bg-studio-grid {
   background-size: 28px 28px;
   background-image:
@@ -50,7 +50,7 @@ body {
   background-image: radial-gradient(rgba(148, 163, 184, 0.1) 1px, transparent 0);
 }
 
-/* Subtle machined-titanium top bezel sheen */
+/* Elevated dark studio panel surface */
 .titanium-panel {
   background-color: #10141F;
   border: 1px solid #1E2638;

@@ -28,8 +28,8 @@ export const WorkflowsAndInterchange: React.FC<WorkflowsAndInterchangeProps> = (
           </h2>
           <p className="text-sm sm:text-base text-[#94A3B8] leading-relaxed">
             Split any track into Vocals, Drums, Bass, and Synths — strip crowd noise out of live
-            festival rips — browse 860+ studio sounds and 21 free in-app packs — and stream live
-            studio audio straight to OBS or Discord in one click.
+            festival rips — browse 862 studio-ready WAVs, 16 StemKits, and 21 free in-app packs —
+            and stream live studio audio straight to OBS or Discord in one click.
           </p>
         </div>
 
@@ -49,15 +49,18 @@ export const WorkflowsAndInterchange: React.FC<WorkflowsAndInterchangeProps> = (
                     aria-label={`View screenshot for ${wf.title}`}
                     className="relative block w-full bg-[#07090F] overflow-hidden cursor-zoom-in group"
                   >
-                    <img
-                      src={shot.src}
-                      alt={shot.title}
-                      width={shot.width}
-                      height={shot.height}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full aspect-video object-cover object-center group-hover:scale-[1.015] transition-transform duration-300 block"
-                    />
+                    <picture>
+                      {shot.webpSrc && <source srcSet={shot.webpSrc} type="image/webp" />}
+                      <img
+                        src={shot.src}
+                        alt={shot.title}
+                        width={shot.width}
+                        height={shot.height}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full aspect-video object-cover object-center group-hover:scale-[1.015] transition-transform duration-300 block"
+                      />
+                    </picture>
                     <span
                       className="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#07090F]/90 border border-[#1E2638] text-[10px] font-mono font-bold"
                       style={{ color: accentHex }}

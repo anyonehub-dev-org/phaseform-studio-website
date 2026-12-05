@@ -31,7 +31,7 @@ const COMPANION_HIGHLIGHTS = [
     accent: '#A855F7',
     title: 'Split Studio + PF-KONTROL8 Mixer',
     description:
-      'Built for foldables and tablets: play drum pads on one side while riding 8 live color-coded mixer faders on the other.',
+      'Built for foldables and tablets: play drum pads on one side while riding 8 live color-coded mixer faders on the other — synced to Win, Mac, or Linux.',
   },
   {
     code: '03 · SAME GEAR ON MOBILE',
@@ -41,11 +41,11 @@ const COMPANION_HIGHLIGHTS = [
       'Program 909 beats, swipe talking bass growls, play scale-locked melodies, or scratch on dual vinyl decks — even without a laptop.',
   },
   {
-    code: '04 · LEAN SOUND VAULT',
+    code: '04 · 100% FREE SOUND VAULT',
     accent: '#38BDF8',
-    title: '89 Offline Sounds + 9 Free Mobile Packs',
+    title: '89 Offline WAVs + 9 Free Mobile Packs',
     description:
-      'Ready to jam on a flight with 89 built-in studio sounds, plus 9 optional mobile sample packs whenever you want fresh heat.',
+      'Ready to jam on a flight with 89 built-in offline WAVs, plus 9 optional free mobile sample packs whenever you want fresh sounds.',
   },
 ] as const;
 
@@ -64,15 +64,17 @@ export const MidiCompanionShowcase: React.FC<MidiCompanionShowcaseProps> = ({
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="max-w-3xl">
             <div className="text-xs font-mono uppercase tracking-[0.16em] text-[#A855F7] mb-2">
-              ANDROID COMPANION APP
+              FREE ANDROID COMPANION APP · CROSS-OS WIRELESS SYNC
             </div>
             <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#F1F5F9] mb-3">
               Your Phone or Tablet, Upgraded Into a Wireless Studio Controller &amp; Beatmaker
             </h2>
             <p className="text-sm sm:text-base text-[#94A3B8] leading-relaxed">
-              Turn your Android phone, tablet, or foldable into a zero-lag wireless studio
-              controller, drum pad rack, and standalone beatmaker. Scan one QR code to sync over
-              Wi-Fi, USB, or Bluetooth — or make full beats offline anywhere.
+              Turn your Android phone, tablet, or foldable into a zero-lag wireless controller for
+              PhaseForm Studio on{' '}
+              <strong className="text-[#F1F5F9]">Windows, macOS, and Linux</strong>. Scan one QR
+              code to pair over Wi-Fi, USB, or Bluetooth — or make full beats offline anywhere with
+              89 built-in WAVs and 9 free mobile packs.
             </p>
           </div>
 
@@ -88,7 +90,7 @@ export const MidiCompanionShowcase: React.FC<MidiCompanionShowcaseProps> = ({
               />
               <div className="font-mono text-xs">
                 <div className="text-[#F1F5F9] font-bold">PhaseForm Companion</div>
-                <div className="text-[11px] text-[#38BDF8]">Phones · Tablets · Foldables</div>
+                <div className="text-[11px] text-[#38BDF8]">100% Free · Phones &amp; Tablets</div>
               </div>
             </div>
 
@@ -113,11 +115,11 @@ export const MidiCompanionShowcase: React.FC<MidiCompanionShowcaseProps> = ({
               <Wifi className="w-4 h-4" aria-hidden="true" />
               <Usb className="w-4 h-4" aria-hidden="true" />
               <Bluetooth className="w-4 h-4" aria-hidden="true" />
-              <span>SCAN QR &amp; PLAY WIRELESSLY</span>
+              <span>QR PAIR TO WIN, MAC &amp; LINUX</span>
             </div>
             <p className="text-xs text-[#94A3B8] leading-relaxed font-sans">
-              Scan the QR code inside PhaseForm Studio to connect over Wi-Fi in seconds — or plug
-              in over USB or Bluetooth with zero extra drivers.
+              Scan the QR code inside PhaseForm Studio on Windows, macOS, or Linux to connect over
+              Wi-Fi in seconds — or plug in over USB or Bluetooth with zero extra drivers.
             </p>
           </div>
 
@@ -140,7 +142,7 @@ export const MidiCompanionShowcase: React.FC<MidiCompanionShowcaseProps> = ({
             </div>
             <p className="text-xs text-[#94A3B8] leading-relaxed font-sans">
               No laptop nearby? Jam offline with built-in synths, PF-909 drums, FormantGrowl FX,
-              Pearl DD-1200 decks, 89 offline sounds, and 9 optional mobile packs.
+              Pearl DD-1200 decks, 89 offline WAVs, and 9 free mobile packs.
             </p>
           </div>
         </div>
